@@ -97,7 +97,7 @@ PAGES = [
         "title": "Plan Your Trip: How to Get to Thoddoo | Thoddoo Island Life",
         "description": "How to get from Malé airport to Thoddoo: the new 20-minute seaplane, daily shared speedboats or the public ferry, check-in times and answers to common questions about staying at Thoddoo Island Life.",
         "keywords": "how to get to Thoddoo, Male to Thoddoo speedboat, Thoddoo seaplane, Thoddoo ferry, Thoddoo transfer, Thoddoo FAQ",
-        "image": "assets/commons/old-boat.jpg",
+        "image": "assets/island/seaplane.jpg",
         "hero": {"slides": [('assets/island/seaplane.jpg', 'center 55%', 'Seaplane to Thoddoo, about 20 minutes'), ('assets/unsplash/speedboat-wake.jpg', 'center 60%', 'Shared speedboat from Malé airport'), ('assets/il47.jpg', 'center 60%', 'Arrive at Thoddoo Island Life'), ('assets/unsplash/island-aerial.jpg', 'center 50%', 'Thoddoo from the air')], "h1": "Plan <em>your trip</em>", "lead": "20 minutes by seaplane or about an hour by speedboat from Malé airport. Send us your flight time and we'll arrange it."},
         "parts": ["travel", "faq", "cta"],
         "faq_schema": True,
@@ -133,16 +133,6 @@ EXTRA_PAGES = [
         "label": "Privacy",
         "hero": {"slides": [('assets/il02.jpg', 'center 55%', 'Our garden'), ('assets/unsplash/palm-road.jpg', 'center 60%', 'Palm avenue')], "h1": "Privacy &amp; <em>cookies</em>", "lead": "Short and simple: what this website stores and why."},
         "parts": ["privacy"],
-    },
-    {
-        "file": "credits.html",
-        "title": "Photo Credits | Thoddoo Island Life",
-        "description": "Credits and licences for the Thoddoo island photos used on the Thoddoo Island Life website.",
-        "keywords": "Thoddoo photos credits",
-        "image": "assets/commons/boat-lagoon.jpg",
-        "label": "Photo credits",
-        "hero": {"slides": [('assets/unsplash/island-aerial.jpg', 'center 50%', 'Thoddoo from the air'), ('assets/commons/palms-sky.jpg', 'center 50%', 'Coconut palms')], "h1": "Photo <em>credits</em>", "lead": "Thank you to the photographers who share their Thoddoo photos under free licences."},
-        "parts": ["credits"],
     },
     {
         "file": "404.html",
@@ -326,7 +316,7 @@ def head(page, lang="en"):
 <link rel="manifest" href="site.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
 """
 
@@ -352,10 +342,11 @@ def header(page, lang="en"):
   <nav class="nav" aria-label="Main">
     <a class="brand" href="index.html" aria-label="{NAME}, home">
       <img class="brand-mark" src="assets/logo-180.png" alt="" width="52" height="52">
-      <span class="brand-text"><small>Thoddoo</small>Island Life</span>
+      <span class="brand-text"><b>Island Life</b><small>Thoddoo · Maldives</small></span>
     </a>
     <ul class="nav-links" id="navLinks">
 {links}
+      <li class="nav-extra"><a class="btn btn-light" href="contact.html#book">Book direct</a><a class="btn btn-ghost" href="#" data-wa><i class="ic ic-wa"></i>WhatsApp</a></li>
     </ul>
     <div class="lang-switch" aria-label="Language">
       <a href="{'../' if lang == 'ru' else ''}{page['file']}" hreflang="en" lang="en"{' aria-current="true"' if lang == 'en' else ''}>EN</a>
@@ -375,7 +366,7 @@ def page_hero(page, label):
     """Banner with breadcrumb and a slow cross-fading slideshow (guesthouse + island photos)."""
     h = page["hero"]
     slides = "".join(
-        f'<div class="ph-slide{" on" if i == 0 else ""}" style="background-image:url(\'{img}\');background-position:{pos}" data-cap="{html.escape(cap)}"></div>'
+        f'<div class="ph-slide{" on" if i == 0 else ""}" style="background-image:url(\'{img}\');background-position:{pos}"></div>'
         for i, (img, pos, cap) in enumerate(h["slides"]))
     on = ' class="on"'
     dots = "".join(f'<button type="button"{on if i == 0 else ""} aria-label="Photo {i + 1}"></button>' for i in range(len(h["slides"])))
@@ -387,35 +378,49 @@ def page_hero(page, label):
       <h1>{h['h1']}</h1>
       <p>{h['lead']}</p>
     </div>
-    <div class="ph-meta"><span class="ph-cap">{html.escape(h['slides'][0][2])}</span><div class="ph-dots">{dots}</div></div>
+    <div class="ph-meta"><div class="ph-dots">{dots}</div></div>
   </div>
 </section>
 """
 
 
 FOOTER = f"""<footer class="footer">
-  <div class="container foot-grid">
+  <div class="container foot-cta">
     <div>
-      <a class="brand light" href="index.html"><img class="brand-mark" src="assets/logo-180.png" alt="" width="64" height="64"><span class="brand-text"><small>Thoddoo</small>Island Life</span></a>
-      <p>Experience the local life. A locally run guesthouse on the garden island of Thoddoo, Maldives.</p>
+      <p class="eyebrow light">Thoddoo · North Ari Atoll</p>
+      <h2>Your island stay <em>starts here</em></h2>
     </div>
-    <div>
-      <h4>Explore</h4>
-      <a href="rooms.html">Rooms</a><a href="dining.html">Dining</a><a href="thoddoo.html">Thoddoo island</a><a href="gallery.html">Gallery</a>
-    </div>
-    <div>
-      <h4>Plan</h4>
-      <a href="plan.html">Getting here</a><a href="plan.html#faq">FAQ</a><a href="rooms.html#house-rules">House rules</a><a href="contact.html#book">Book direct</a>
-    </div>
-    <div>
-      <h4>Contact</h4>
-      <p>Sabudheleemage, Dhilbahaaru Magu<br>Thoddoo 09010, Maldives</p>
-      <a href="#" data-wa>WhatsApp</a>
-      <a href="{BOOKING_URL}" target="_blank" rel="noopener">Booking.com</a>
-      <a href="{TRIPADVISOR_URL}" target="_blank" rel="noopener">Tripadvisor</a>
+    <div class="foot-cta-actions">
+      <a class="btn btn-light" href="contact.html#book">Check availability<i class="ic ic-arrow"></i></a>
+      <a class="btn btn-ghost" href="#" data-wa><i class="ic ic-wa"></i>WhatsApp us</a>
     </div>
   </div>
-  <p class="copy container">© <span id="year"></span> {NAME} · Thoddoo, Alif Alif Atoll, Maldives · Island photos: Velaa Getaways, Unsplash and Wikimedia Commons photographers, <a href="credits.html">photo credits</a> · <a href="privacy.html">Privacy</a></p>
+  <div class="container foot-grid">
+    <div class="foot-brand">
+      <a class="brand light" href="index.html"><img class="brand-mark" src="assets/logo-180.png" alt="" width="64" height="64"><span class="brand-text"><b>Island Life</b><small>Thoddoo · Maldives</small></span></a>
+      <p>A small, locally run guesthouse on the garden island of Thoddoo. Six minutes from the bikini beach.</p>
+      <div class="foot-rating"><span class="score-badge">9.0</span><span><strong>Wonderful</strong><small>Booking.com guest rating</small></span></div>
+    </div>
+    <nav class="foot-col" aria-label="Stay">
+      <h4>Stay</h4>
+      <a href="rooms.html">Rooms</a><a href="dining.html">Dining</a><a href="beach-dinner.html">Beach dinner</a><a href="gallery.html">Gallery</a>
+    </nav>
+    <nav class="foot-col" aria-label="Discover">
+      <h4>Discover</h4>
+      <a href="thoddoo.html">Thoddoo island</a><a href="plan.html">Getting here</a><a href="plan.html#faq">FAQ</a><a href="rooms.html#house-rules">House rules</a>
+    </nav>
+    <div class="foot-col foot-contact">
+      <h4>Contact</h4>
+      <p><i class="ic ic-pin"></i><span>Sabudheleemage, Dhilbahaaru Magu<br>Thoddoo 09010, Maldives</span></p>
+      <a href="#" data-wa><i class="ic ic-wa"></i>WhatsApp</a>
+      <a href="{BOOKING_URL}" target="_blank" rel="noopener"><i class="ic ic-tag"></i>Booking.com</a>
+      <a href="{TRIPADVISOR_URL}" target="_blank" rel="noopener"><i class="ic ic-star"></i>Tripadvisor</a>
+    </div>
+  </div>
+  <div class="container foot-bottom">
+    <p>© <span id="year"></span> {NAME}. All rights reserved.</p>
+    <p><span><i class="ic ic-clock"></i><b data-mvt>--:--</b> MVT</span><a href="privacy.html">Privacy</a><a href="#top" class="to-top">Back to top<i class="ic ic-up"></i></a></p>
+  </div>
 </footer>
 
 <a class="wa-float" href="#" data-wa aria-label="Chat with us on WhatsApp"><i class="ic ic-wa"></i></a>
@@ -461,32 +466,7 @@ FOOTER = f"""<footer class="footer">
 """
 
 
-def write_credits_part():
-    credits = json.loads((ROOT / "assets" / "unsplash" / "credits.json").read_text()) + \
-        json.loads((ROOT / "assets" / "commons" / "credits.json").read_text())
-    lic_url = {"CC BY 3.0": "https://creativecommons.org/licenses/by/3.0/",
-               "CC BY 2.0": "https://creativecommons.org/licenses/by/2.0/",
-               "Unsplash License": "https://unsplash.com/license"}
-    rows = "\n".join(
-        f'      <li><img src="{c["file"]}" alt="" loading="lazy"><div><strong>{html.escape(c["title"].rsplit(".", 1)[0])}</strong>'
-        f'<span>Photo: {html.escape(c["artist"])} · <a href="{lic_url.get(c["license"], "https://creativecommons.org/licenses/")}" target="_blank" rel="noopener license">{c["license"]}</a>'
-        f' · <a href="{c["source"]}" target="_blank" rel="noopener">Source</a></span><small>Resized and cropped for this website.</small></div></li>'
-        for c in credits)
-    (PARTS / "credits.html").write_text(f"""<section class="section">
-  <div class="container narrow reveal">
-    <p>All photos of the guesthouse, its rooms and its food belong to {NAME}. Photos of Masjidhul Aisha, Vaau Magu, the reef, the farms and the seaplane are courtesy of our partner
-    <a href="https://www.velaagetaways.com/" target="_blank" rel="noopener">Velaa Getaways</a>, Thoddoo. The photos listed below come from <a href="https://unsplash.com/" target="_blank" rel="noopener">Unsplash</a> (free to use) and
-    <a href="https://commons.wikimedia.org/" target="_blank" rel="noopener">Wikimedia Commons</a> (Creative Commons licences, which allow use with credit to the photographer).</p>
-    <ul class="credits">
-{rows}
-    </ul>
-  </div>
-</section>
-""")
-
-
 def build():
-    write_credits_part()
     labels = dict(NAV)
     (ROOT / "ru").mkdir(exist_ok=True)
     for lang in LANGS:

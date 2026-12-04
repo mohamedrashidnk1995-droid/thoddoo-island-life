@@ -72,13 +72,12 @@ if (mvt.length) { tickMVT(); setInterval(tickMVT, 15000); }
 /* ---------- Page banner slideshow ---------- */
 const ph = $('.page-hero');
 if (ph) {
-  const slides = $$('.ph-slide', ph), dots = $$('.ph-dots button', ph), cap = $('.ph-cap', ph);
+  const slides = $$('.ph-slide', ph), dots = $$('.ph-dots button', ph);
   let cur = 0, timer;
   const show = i => {
     slides[cur].classList.remove('on'); dots[cur] && dots[cur].classList.remove('on');
     cur = (i + slides.length) % slides.length;
     slides[cur].classList.add('on'); dots[cur] && dots[cur].classList.add('on');
-    if (cap) { cap.style.opacity = 0; setTimeout(() => { cap.textContent = slides[cur].dataset.cap; cap.style.opacity = 1; }, 300); }
   };
   const start = () => { clearInterval(timer); if (slides.length > 1) timer = setInterval(() => show(cur + 1), 6000); };
   dots.forEach((d, i) => d.addEventListener('click', () => { show(i); start(); }));
@@ -106,7 +105,7 @@ let lbList = [], lbIdx = 0;
 function showLB() {
   const item = lbList[lbIdx];
   lbImg.src = P(item.src); lbImg.alt = item.cap;
-  lbCap.textContent = `${item.cap} · ${lbIdx + 1} / ${lbList.length}`;
+  lbCap.textContent = `${lbIdx + 1} / ${lbList.length}`;
 }
 function openLB(list, idx) { lbList = list; lbIdx = idx; showLB(); lb.hidden = false; document.body.style.overflow = 'hidden'; }
 function closeLB() { lb.hidden = true; document.body.style.overflow = ''; }
@@ -145,7 +144,7 @@ const GALLERY = {
   rooms: ['il05', 'il80', 'il63', 'il04', 'il09', 'il64', 'il06', 'il58', 'il60', 'il93', 'il07', 'il77', 'il94', 'il57', 'il08', 'il79', 'il92', 'il76', 'il66', 'il68', 'il72', 'il78', 'il95', 'il59'],
   guesthouse: ['il15', 'il13', 'il02', 'il11', 'il14', 'il96', 'il01', 'il47', 'il10', 'il62', 'il48', 'il61', 'il03'],
   food: ['beach-dinner/sunset-canopy', 'beach-dinner/night-canopy', 'il75', 'il70', 'il49', 'il24', 'il33', 'il23', 'il73', 'il36', 'il71', 'il85', 'il89', 'il86', 'il90', 'il29', 'il35', 'il21', 'il22', 'il30'],
-  island: ['unsplash/island-aerial', 'island/vaau-magu', 'unsplash/beach-aerial', 'island/aisha-mosque', 'unsplash/clear-beach', 'il19', 'unsplash/farm-road-aerial', 'island/th-turtle', 'unsplash/swing-sunset', 'il38', 'unsplash/palm-road', 'unsplash/speedboat-wake', 'il44', 'island/watermelon', 'il20', 'commons/boat-lagoon', 'commons/boat-beach', 'commons/reef-fish', 'commons/palm-path', 'commons/farms', 'commons/sunset-sea', 'commons/beach-jungle', 'commons/boat-turquoise', 'commons/jungle-path', 'commons/rocky-beach', 'commons/mosque-street', 'commons/farm-palms', 'commons/sunset-clouds', 'commons/old-boat', 'commons/island-road', 'commons/coconut-grove', 'commons/boat-shore', 'commons/palms-sky', 'commons/palm-meadow', 'commons/beach-shade'],
+  island: ['unsplash/island-aerial', 'island/vaau-magu', 'unsplash/beach-aerial', 'island/aisha-mosque', 'unsplash/clear-beach', 'il19', 'unsplash/farm-road-aerial', 'island/th-turtle', 'unsplash/swing-sunset', 'il38', 'unsplash/palm-road', 'unsplash/speedboat-wake', 'il44', 'island/watermelon', 'il20', 'island/hero-sandbank', 'island/seaplane'],
 };
 const LABEL = RU
   ? { rooms: 'Номера', guesthouse: 'Гестхаус', food: 'Еда и ужины на пляже', island: 'Остров Тодду' }
@@ -155,10 +154,10 @@ if (masonry) {
   const moreBtn = $('#moreBtn');
   let filter = 'all', shown = 20;
   const currentList = () => {
-    const cap = (k, src) => src.startsWith('island/') ? `${LABEL[k]} · ${RU ? 'Фото' : 'Photo'}: Velaa Getaways` : src.startsWith('unsplash/') ? `${LABEL[k]} · ${RU ? 'Фото' : 'Photo'}: Unsplash` : src.startsWith('commons/') ? `${LABEL[k]} · ${RU ? 'Фото' : 'Photo'}: ${src === 'commons/boat-lagoon' ? 'Alessandro Caproni, CC BY 2.0' : 'Alx R, CC BY 3.0'}` : LABEL[k];
-    if (filter !== 'all') return GALLERY[filter].map(src => ({ src, cap: cap(filter, src) }));
+    const cap = k => LABEL[k];
+    if (filter !== 'all') return GALLERY[filter].map(src => ({ src, cap: cap(filter) }));
     const out = [], keys = Object.keys(GALLERY), max = Math.max(...keys.map(k => GALLERY[k].length));
-    for (let i = 0; i < max; i++) keys.forEach(k => GALLERY[k][i] && out.push({ src: GALLERY[k][i], cap: cap(k, GALLERY[k][i]) }));
+    for (let i = 0; i < max; i++) keys.forEach(k => GALLERY[k][i] && out.push({ src: GALLERY[k][i], cap: cap(k) }));
     return out;
   };
   const render = () => {
