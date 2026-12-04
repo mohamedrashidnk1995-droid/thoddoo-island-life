@@ -342,7 +342,7 @@ def header(page, lang="en"):
   <nav class="nav" aria-label="Main">
     <a class="brand" href="index.html" aria-label="{NAME}, home">
       <img class="brand-mark" src="assets/logo-180.png" alt="" width="52" height="52">
-      <span class="brand-text"><b>Island Life</b><small>Thoddoo · Maldives</small></span>
+      <span class="brand-text"><b>Thoddoo Island Life</b><small>Guesthouse · Maldives</small></span>
     </a>
     <ul class="nav-links" id="navLinks">
 {links}
@@ -397,7 +397,7 @@ FOOTER = f"""<footer class="footer">
   </div>
   <div class="container foot-grid">
     <div class="foot-brand">
-      <a class="brand light" href="index.html"><img class="brand-mark" src="assets/logo-180.png" alt="" width="64" height="64"><span class="brand-text"><b>Island Life</b><small>Thoddoo · Maldives</small></span></a>
+      <a class="brand light" href="index.html"><img class="brand-mark" src="assets/logo-180.png" alt="" width="64" height="64"><span class="brand-text"><b>Thoddoo Island Life</b><small>Guesthouse · Maldives</small></span></a>
       <p>A small, locally run guesthouse on the garden island of Thoddoo. Six minutes from the bikini beach.</p>
       <div class="foot-rating"><span class="score-badge">9.0</span><span><strong>Wonderful</strong><small>Booking.com guest rating</small></span></div>
     </div>

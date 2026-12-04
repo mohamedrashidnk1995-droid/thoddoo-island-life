@@ -6,6 +6,7 @@ Booking.com
 C
 Check-in date
 Check-out date
+Deluxe room with a king bed and towel swans
 EN
 Fewer adults
 Fewer children
