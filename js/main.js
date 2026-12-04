@@ -71,7 +71,9 @@ $$('video[data-autoplay]').forEach(v => {
 });
 
 /* ---------- Lightbox ---------- */
-const P = n => `assets/${n}.jpg`;
+const RU = document.documentElement.lang === 'ru';
+const BASE = RU ? '../' : '';
+const P = n => `${BASE}assets/${n}.jpg`;
 const lb = $('#lightbox');
 const lbImg = $('img', lb);
 const lbCap = $('figcaption', lb);
@@ -104,7 +106,9 @@ const ROOM_SETS = {
   room2: ['il63', 'il96', 'il92', 'il04', 'il05', 'il06', 'il60', 'il94', 'il11'],
   room3: ['il09', 'il08', 'il95', 'il07', 'il76', 'il68', 'il69', 'il59'],
 };
-const ROOM_NAMES = { room1: 'Deluxe Double Room', room2: 'Deluxe Double or Twin Room with Balcony', room3: 'Deluxe Double or Twin Room' };
+const ROOM_NAMES = RU
+  ? { room1: 'Двухместный номер делюкс', room2: 'Номер делюкс с балконом (двуспальная или две кровати)', room3: 'Номер делюкс (двуспальная или две кровати)' }
+  : { room1: 'Deluxe Double Room', room2: 'Deluxe Double or Twin Room with Balcony', room3: 'Deluxe Double or Twin Room' };
 Object.entries(ROOM_SETS).forEach(([key, list]) => {
   const items = list.map(src => ({ src, cap: ROOM_NAMES[key] }));
   $$(`[data-gallery="${key}"] button`).forEach(b => b.addEventListener('click', () => openLB(items, +b.dataset.index)));
@@ -118,13 +122,15 @@ const GALLERY = {
   food: ['beach-dinner/sunset-canopy', 'beach-dinner/night-canopy', 'il75', 'il70', 'il49', 'il24', 'il33', 'il23', 'il73', 'il36', 'il71', 'il85', 'il89', 'il86', 'il90', 'il29', 'il35', 'il21', 'il22', 'il30'],
   island: ['commons/boat-lagoon', 'commons/boat-beach', 'commons/reef-fish', 'commons/palm-path', 'commons/farms', 'commons/sunset-sea', 'commons/beach-jungle', 'commons/boat-turquoise', 'commons/jungle-path', 'commons/rocky-beach', 'commons/mosque-street', 'commons/farm-palms', 'commons/sunset-clouds', 'commons/old-boat', 'commons/island-road', 'commons/coconut-grove', 'commons/boat-shore', 'commons/palms-sky', 'commons/palm-meadow', 'commons/beach-shade'],
 };
-const LABEL = { rooms: 'Rooms', guesthouse: 'Guesthouse', food: 'Food & beach dinners', island: 'Thoddoo island' };
+const LABEL = RU
+  ? { rooms: 'Номера', guesthouse: 'Гестхаус', food: 'Еда и ужины на пляже', island: 'Остров Тодду' }
+  : { rooms: 'Rooms', guesthouse: 'Guesthouse', food: 'Food & beach dinners', island: 'Thoddoo island' };
 const masonry = $('#masonry');
 if (masonry) {
   const moreBtn = $('#moreBtn');
   let filter = 'all', shown = 20;
   const currentList = () => {
-    const cap = (k, src) => src.startsWith('commons/') ? `${LABEL[k]} · Photo: ${src === 'commons/boat-lagoon' ? 'Alessandro Caproni, CC BY 2.0' : 'Alx R, CC BY 3.0'}` : LABEL[k];
+    const cap = (k, src) => src.startsWith('commons/') ? `${LABEL[k]} · ${RU ? 'Фото' : 'Photo'}: ${src === 'commons/boat-lagoon' ? 'Alessandro Caproni, CC BY 2.0' : 'Alx R, CC BY 3.0'}` : LABEL[k];
     if (filter !== 'all') return GALLERY[filter].map(src => ({ src, cap: cap(filter, src) }));
     const out = [], keys = Object.keys(GALLERY), max = Math.max(...keys.map(k => GALLERY[k].length));
     for (let i = 0; i < max; i++) keys.forEach(k => GALLERY[k][i] && out.push({ src: GALLERY[k][i], cap: cap(k, GALLERY[k][i]) }));
@@ -200,7 +206,10 @@ if (bookForm) {
   if (params.get('room')) f.room.value = params.get('room');
   if (params.get('note') === 'beach-dinner') {
     const occ = params.get('occasion');
-    f.note.value = occ ? `I'd like to arrange a beach dinner for a ${occ.toLowerCase()}.` : "I'd like to arrange a beach dinner.";
+    const OCC_RU = { Honeymoon: 'медового месяца', Birthday: 'дня рождения', Anniversary: 'годовщины', Proposal: 'предложения руки и сердца', 'Family celebration': 'семейного праздника', 'Romantic evening': 'романтического вечера' };
+    f.note.value = RU
+      ? (occ ? `Хочу заказать ужин на пляже для ${OCC_RU[occ] || occ}.` : 'Хочу заказать ужин на пляже.')
+      : (occ ? `I'd like to arrange a beach dinner for a ${occ.toLowerCase()}.` : "I'd like to arrange a beach dinner.");
   }
 
   const fmt = v => v ? new Date(v).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) : '-';
@@ -216,6 +225,7 @@ if (bookForm) {
       `Room: ${f.room.value}`,
       `Guests: ${f.adults.value} adult(s), ${f.kids.value} child(ren)`,
       f.note.value ? `Note: ${f.note.value}` : '',
+      RU ? 'Guest language: Russian' : '',
     ].filter(Boolean).join('\n');
     track('generate_lead', { method: 'whatsapp_form', room: f.room.value, nights });
     window.open(waLink(msg), '_blank', 'noopener');

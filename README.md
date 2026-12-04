@@ -57,3 +57,11 @@ With `GA4_ID` set, these events are sent: `whatsapp_click`, `generate_lead` (boo
 ## Preview locally
 
 Run `python3 -m http.server` in this folder and open http://localhost:8000.
+
+## Russian version (`/ru/`)
+
+Every page is also built in Russian under `ru/`, with an EN | RU switch in the header, `hreflang` links on both versions and both languages in `sitemap.xml`.
+
+- Translations: `src/i18n/ru.json` (English text → Russian). Page titles and descriptions: `src/i18n/ru-meta.json`.
+- After editing any English text in `src/parts/`, run `python3 src/build.py`. Any new text without a Russian translation is listed in `src/i18n/missing-ru.txt`. Add it to `ru.json` and build again. Names such as "Thoddoo Island Life", "WhatsApp" and the photo credits are left in English on purpose.
+- WhatsApp booking messages from the Russian pages stay in English (so the staff can read them) and end with "Guest language: Russian".

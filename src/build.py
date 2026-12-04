@@ -158,8 +158,60 @@ EXTRA_PAGES = [
 ]
 
 
-def url(file):
-    return SITE_URL if file == "index.html" else SITE_URL + file
+LANGS = ["en", "ru"]
+RU_DICT = json.loads((ROOT / "src" / "i18n" / "ru.json").read_text())
+RU_META = json.loads((ROOT / "src" / "i18n" / "ru-meta.json").read_text())
+MISSING = set()
+
+
+def url(file, lang="en"):
+    base = SITE_URL if lang == "en" else SITE_URL + "ru/"
+    return base if file == "index.html" else base + file
+
+
+def translate(markup, lang):
+    """Swap English text nodes and text attributes for their translation."""
+    if lang == "en":
+        return markup
+    table = RU_DICT
+
+    def tr(text):
+        key = " ".join(text.split())
+        if not key or not re.search(r"[A-Za-z]", key):
+            return None
+        if key in table:
+            return table[key]
+        MISSING.add(key)
+        return None
+
+    def text_node(m):
+        raw = m.group(1)
+        new = tr(raw)
+        if new is None:
+            return m.group(0)
+        lead = raw[: len(raw) - len(raw.lstrip())]
+        trail = raw[len(raw.rstrip()):]
+        return ">" + lead + new + trail + "<"
+
+    def attr(m):
+        new = tr(m.group(2))
+        return m.group(0) if new is None else f'{m.group(1)}="{new}"'
+
+    parts = re.split(r"(<script.*?</script>)", markup, flags=re.S)
+    for i in range(0, len(parts), 2):
+        parts[i] = re.sub(r">([^<]+)<", text_node, parts[i])
+        parts[i] = re.sub(r'\b(alt|placeholder|aria-label|title|data-wa-text)="([^"]+)"', attr, parts[i])
+    return "".join(parts)
+
+
+def localise_paths(markup, lang):
+    if lang == "en":
+        return markup
+    for a in ('src="assets/', 'href="assets/', "url('assets/", 'href="css/', 'src="js/',
+              'href="site.webmanifest"', 'poster="assets/'):
+        markup = markup.replace(a, a.replace("assets/", "../assets/").replace("css/", "../css/")
+                                .replace("js/", "../js/").replace("site.webmanifest", "../site.webmanifest"))
+    return markup
 
 
 def hotel_schema():
@@ -217,13 +269,13 @@ def faq_schema(faq_html):
     }
 
 
-def breadcrumb_schema(page, label):
+def breadcrumb_schema(page, label, lang="en"):
     return {
         "@context": "https://schema.org",
         "@type": "BreadcrumbList",
         "itemListElement": [
-            {"@type": "ListItem", "position": 1, "name": "Home", "item": SITE_URL},
-            {"@type": "ListItem", "position": 2, "name": label, "item": url(page["file"])},
+            {"@type": "ListItem", "position": 1, "name": "Главная" if lang == "ru" else "Home", "item": url("index.html", lang)},
+            {"@type": "ListItem", "position": 2, "name": label, "item": url(page["file"], lang)},
         ],
     }
 
@@ -232,39 +284,42 @@ def ld(obj):
     return '<script type="application/ld+json">' + json.dumps(obj, ensure_ascii=False) + "</script>"
 
 
-def head(page):
+def head(page, lang="en"):
     e = html.escape
     img = SITE_URL + page["image"]
+    meta = RU_META.get(page["file"], page) if lang == "ru" else page
     verify = f'\n<meta name="google-site-verification" content="{e(GOOGLE_SITE_VERIFICATION)}">' if GOOGLE_SITE_VERIFICATION else ""
     pre = page.get("hero", {}).get("img") or ("assets/commons/boat-lagoon.jpg" if page["file"] == "index.html" else "")
     preload = f'\n<link rel="preload" as="image" href="{pre}" fetchpriority="high">' if pre else ""
     return f"""<!DOCTYPE html>
-<html lang="en">
+<html lang="{lang}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>{e(page['title'])}</title>
-<meta name="description" content="{e(page['description'])}">
-<meta name="keywords" content="{e(page['keywords'])}">
+<title>{e(meta['title'])}</title>
+<meta name="description" content="{e(meta['description'])}">
+<meta name="keywords" content="{e(meta['keywords'])}">
 <meta name="robots" content="{'noindex,follow' if page.get('noindex') else 'index,follow,max-image-preview:large'}">
 <meta name="author" content="{NAME}">
-<link rel="canonical" href="{url(page['file'])}">
+<link rel="canonical" href="{url(page['file'], lang)}">
 <link rel="alternate" hreflang="en" href="{url(page['file'])}">
+<link rel="alternate" hreflang="ru" href="{url(page['file'], 'ru')}">
 <link rel="alternate" hreflang="x-default" href="{url(page['file'])}">{verify}{preload}
 <meta name="theme-color" content="#1f4d2b">
 <meta name="geo.region" content="MV-02">
 <meta name="geo.placename" content="Thoddoo, Alif Alif Atoll, Maldives">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="{NAME}">
-<meta property="og:locale" content="en_GB">
-<meta property="og:title" content="{e(page['title'])}">
-<meta property="og:description" content="{e(page['description'])}">
-<meta property="og:url" content="{url(page['file'])}">
+<meta property="og:locale" content="{'ru_RU' if lang == 'ru' else 'en_GB'}">
+<meta property="og:locale:alternate" content="{'en_GB' if lang == 'ru' else 'ru_RU'}">
+<meta property="og:title" content="{e(meta['title'])}">
+<meta property="og:description" content="{e(meta['description'])}">
+<meta property="og:url" content="{url(page['file'], lang)}">
 <meta property="og:image" content="{img}">
 <meta property="og:image:alt" content="{NAME}, guesthouse on Thoddoo island, Maldives">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="{e(page['title'])}">
-<meta name="twitter:description" content="{e(page['description'])}">
+<meta name="twitter:title" content="{e(meta['title'])}">
+<meta name="twitter:description" content="{e(meta['description'])}">
 <meta name="twitter:image" content="{img}">
 <link rel="icon" href="assets/logo-180.png">
 <link rel="apple-touch-icon" href="assets/logo-180.png">
@@ -276,9 +331,10 @@ def head(page):
 """
 
 
-def header(page):
+def header(page, lang="en"):
+    ru_nav = {"thoddoo.html": "Тодду", "beach-dinner.html": "Ужины на пляже", "plan.html": "Как добраться"}
     links = "\n".join(
-        f'      <li><a href="{f}"{" class=\"active\" aria-current=\"page\"" if f == page["file"] else ""}>{label}</a></li>'
+        f'      <li><a href="{f}"{" class=\"active\" aria-current=\"page\"" if f == page["file"] else ""}>{ru_nav.get(f, label) if lang == "ru" else label}</a></li>'
         for f, label in NAV
     )
     return f"""<a class="skip" href="#main">Skip to content</a>
@@ -298,6 +354,10 @@ def header(page):
     <ul class="nav-links" id="navLinks">
 {links}
     </ul>
+    <div class="lang-switch" aria-label="Language">
+      <a href="{'../' if lang == 'ru' else ''}{page['file']}" hreflang="en" lang="en"{' aria-current="true"' if lang == 'en' else ''}>EN</a>
+      <a href="{'' if lang == 'ru' else 'ru/'}{page['file']}" hreflang="ru" lang="ru"{' aria-current="true"' if lang == 'ru' else ''}>RU</a>
+    </div>
     <a class="btn btn-dark nav-cta" href="contact.html#book">Book direct</a>
     <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
       <span></span><span></span><span></span>
@@ -411,33 +471,42 @@ def write_credits_part():
 def build():
     write_credits_part()
     labels = dict(NAV)
-    for page in PAGES + EXTRA_PAGES:
-        label = page.get("label") or labels[page["file"]]
-        body = "\n\n".join((PARTS / f"{p}.html").read_text().strip() for p in page["parts"])
-        schemas = [hotel_schema()]
-        if page["file"] not in ("index.html", "404.html"):
-            schemas.append(breadcrumb_schema(page, label))
-        if page["file"] == "rooms.html":
-            schemas.append(rooms_schema())
-        if page.get("faq_schema"):
-            schemas.append(faq_schema(body))
-        out = head(page) + "\n".join(ld(s) for s in schemas) + "\n</head>\n<body" + (f' data-ga="{GA4_ID}"' if GA4_ID else "") + ">\n" + header(page)
-        out += '\n<main id="main">\n'
-        if "hero" in page:
-            out += page_hero(page, label) + "\n"
-        out += body + "\n</main>\n\n" + FOOTER
-        (ROOT / page["file"]).write_text(out)
-        print("wrote", page["file"])
+    (ROOT / "ru").mkdir(exist_ok=True)
+    for lang in LANGS:
+        for page in PAGES + EXTRA_PAGES:
+            label = page.get("label") or labels[page["file"]]
+            body = "\n\n".join((PARTS / f"{p}.html").read_text().strip() for p in page["parts"])
+            chrome = header(page) + '\n<main id="main">\n' + (page_hero(page, label) + "\n" if "hero" in page else "")
+            html_body = translate(header(page, lang), lang) + translate('\n<main id="main">\n' + (page_hero(page, label) + "\n" if "hero" in page else "") + body + "\n</main>\n\n" + FOOTER, lang)
+            if lang == "ru":
+                label = translate(f">{label}<", lang)[1:-1]
+            schemas = [hotel_schema()]
+            if page["file"] not in ("index.html", "404.html"):
+                schemas.append(breadcrumb_schema(page, label, lang))
+            if page["file"] == "rooms.html":
+                schemas.append(rooms_schema())
+            if page.get("faq_schema"):
+                schemas.append(faq_schema(translate(body, lang)))
+            out = head(page, lang) + "\n".join(ld(x) for x in schemas) + "\n</head>\n<body" + (f' data-ga="{GA4_ID}"' if GA4_ID else "") + ">\n" + html_body
+            out = localise_paths(out, lang)
+            dest = ROOT / page["file"] if lang == "en" else ROOT / "ru" / page["file"]
+            dest.write_text(out)
+        print("wrote", lang, "pages")
+    if MISSING:
+        (ROOT / "src" / "i18n" / "missing-ru.txt").write_text("\n".join(sorted(MISSING)) + "\n")
+        print("untranslated:", len(MISSING), "-> src/i18n/missing-ru.txt")
 
     today = date.today().isoformat()
     sm = ['<?xml version="1.0" encoding="UTF-8"?>',
-          '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">']
+          '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" xmlns:xhtml="http://www.w3.org/1999/xhtml">']
     for page in PAGES + [p for p in EXTRA_PAGES if not p.get("noindex")]:
         pri = "1.0" if page["file"] == "index.html" else "0.8"
         text = (ROOT / page["file"]).read_text()
         imgs = list(dict.fromkeys(re.findall(r'src="(assets/[^"]+\.jpg)"', text)))[:20]
         img_xml = "".join(f"<image:image><image:loc>{SITE_URL}{i}</image:loc></image:image>" for i in imgs)
-        sm.append(f"  <url><loc>{url(page['file'])}</loc><lastmod>{today}</lastmod><priority>{pri}</priority>{img_xml}</url>")
+        alts = "".join(f'<xhtml:link rel="alternate" hreflang="{l}" href="{url(page["file"], l)}"/>' for l in LANGS)
+        for l in LANGS:
+            sm.append(f"  <url><loc>{url(page['file'], l)}</loc>{alts}<lastmod>{today}</lastmod><priority>{pri}</priority>{img_xml}</url>")
     sm.append("</urlset>")
     (ROOT / "sitemap.xml").write_text("\n".join(sm) + "\n")
     (ROOT / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {SITE_URL}sitemap.xml\n")
