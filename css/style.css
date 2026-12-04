@@ -533,3 +533,13 @@ html[lang=ru] .hero h1{line-height:1.02;max-width:17ch}
 html[lang=ru] .page-hero h1{line-height:1.05}
 html[lang=ru] .nav-links a{white-space:nowrap}
 @media (max-width:1240px) and (min-width:981px){html[lang=ru] .nav-links{gap:11px}html[lang=ru] .nav-links a{font-size:.64rem;letter-spacing:.02em}html[lang=ru] .nav-cta{padding:12px 14px;font-size:.7rem}.lang-switch{margin-left:6px}.lang-switch a{padding:5px 7px}}
+
+/* Mobile menu: full-screen even after scrolling (backdrop-filter would trap the fixed panel) */
+@media (max-width:980px){
+  body.menu-open .site-header{backdrop-filter:none;-webkit-backdrop-filter:none;background:var(--green);box-shadow:none}
+  body.menu-open .site-header .brand{color:#fff}
+  body.menu-open .site-header .lang-switch{border-color:rgba(255,255,255,.45);position:relative;z-index:2}
+  body.menu-open .site-header .lang-switch a{color:#fff;background:none}
+  body.menu-open .site-header .lang-switch a[aria-current]{background:#fff;color:var(--green)}
+  .nav-links{height:100vh;height:100dvh;overflow-y:auto}
+}
