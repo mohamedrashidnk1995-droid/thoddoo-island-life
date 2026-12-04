@@ -61,7 +61,7 @@ PAGES = [
         "description": "Three room types at Thoddoo Island Life: Deluxe Double Room with garden terrace, Double or Twin Room with Balcony, and a family room with queen and twin beds. Air conditioning, private bathroom, free Wi-Fi.",
         "keywords": "Thoddoo rooms, Thoddoo Island Life rooms, deluxe double room Thoddoo, room with balcony Thoddoo, family room Thoddoo Maldives",
         "image": "assets/il05.jpg",
-        "hero": {"slides": [('assets/il13.jpg', 'center 60%', 'Garden rooms at Thoddoo Island Life'), ('assets/il63.jpg', 'center 55%', 'Balcony room'), ('assets/island/bikini-beach.jpg', 'center 50%', 'Bikini beach, 6 minutes away'), ('assets/island/vaau-magu.jpg', 'center 55%', 'Vaau Magu, the Wow Road')], "h1": "Our <em>rooms</em>", "lead": "Spacious, spotless rooms around a tropical garden, each with its own terrace or balcony."},
+        "hero": {"slides": [('assets/il13.jpg', 'center 60%', 'Garden rooms at Thoddoo Island Life'), ('assets/il63.jpg', 'center 55%', 'Balcony room'), ('assets/unsplash/beach-aerial.jpg', 'center 50%', 'Bikini beach, 6 minutes away'), ('assets/unsplash/palm-road.jpg', 'center 60%', 'Palm lanes through the farms')], "h1": "Our <em>rooms</em>", "lead": "Spacious, spotless rooms around a tropical garden, each with its own terrace or balcony."},
         "parts": ["rooms", "house-rules", "contact-cta"],
     },
     {
@@ -70,7 +70,7 @@ PAGES = [
         "description": "Breakfast with fresh island fruit, home-style Maldivian lunches, seafood barbecues and candle-lit dinners on the beach at Thoddoo Island Life guesthouse.",
         "keywords": "Thoddoo restaurant, breakfast Thoddoo, romantic beach dinner Maldives, seafood barbecue Thoddoo, Maldivian food Thoddoo",
         "image": "assets/il75.jpg",
-        "hero": {"slides": [('assets/il70.jpg', 'center 50%', 'Seafood platter from our kitchen'), ('assets/il33.jpg', 'center 55%', 'Our dining hall'), ('assets/island/watermelon-field.jpg', 'center 50%', 'Thoddoo watermelon fields'), ('assets/island/th-sunset-palm.jpg', 'center 60%', 'Sunset on the west coast')], "h1": "Island <em>flavours</em>", "lead": "Fresh fruit from Thoddoo's farms, reef fish from the morning catch, and dinner on the sand."},
+        "hero": {"slides": [('assets/il70.jpg', 'center 50%', 'Seafood platter from our kitchen'), ('assets/il33.jpg', 'center 55%', 'Our dining hall'), ('assets/il38.jpg', 'center 55%', 'Sunset on Thoddoo beach'), ('assets/il19.jpg', 'center 55%', 'Sunset on the west coast')], "h1": "Island <em>flavours</em>", "lead": "Fresh fruit from Thoddoo's farms, reef fish from the morning catch, and dinner on the sand."},
         "parts": ["dining", "contact-cta"],
     },
     {
@@ -79,7 +79,7 @@ PAGES = [
         "description": "Private candle-lit beach dinners on Thoddoo island, Maldives, styled for honeymoons, birthdays, anniversaries, proposals and family celebrations. Arranged by Thoddoo Island Life.",
         "keywords": "romantic beach dinner Thoddoo, Maldives beach dinner, honeymoon dinner Maldives, birthday beach dinner Thoddoo, proposal dinner Maldives, anniversary dinner Thoddoo",
         "image": "assets/beach-dinner/sunset-canopy.jpg",
-        "hero": {"slides": [('assets/beach-dinner/sunset-canopy.jpg', 'center 62%', 'Sunset canopy dinner'), ('assets/beach-dinner/night-canopy.jpg', 'center 55%', 'Candle-lit dinner under the stars'), ('assets/island/th-sunset-sky.jpg', 'center 55%', 'Evening sky over Thoddoo')], "h1": "Beach dinner <em>under the stars</em>", "lead": "A private table on the sand for honeymoons, birthdays, anniversaries and proposals."},
+        "hero": {"slides": [('assets/beach-dinner/sunset-canopy.jpg', 'center 62%', 'Sunset canopy dinner'), ('assets/beach-dinner/night-canopy.jpg', 'center 55%', 'Candle-lit dinner under the stars'), ('assets/il20.jpg', 'center 55%', 'Evening sky over Thoddoo')], "h1": "Beach dinner <em>under the stars</em>", "lead": "A private table on the sand for honeymoons, birthdays, anniversaries and proposals."},
         "parts": ["beach-dinner", "contact-cta"],
         "faq_schema": True,
     },
@@ -89,7 +89,7 @@ PAGES = [
         "description": "Thoddoo, the green side of the Maldives: Vaau Magu (the Wow Road), Masjidhul Aisha, two bikini beaches, turtles on the house reef, fruit farms and sandbank trips, arranged by Thoddoo Island Life.",
         "keywords": "Thoddoo island, things to do in Thoddoo, Vaau Magu, Wow Road Thoddoo, Masjidhul Aisha, Thoddoo bikini beach, Thoddoo snorkelling, Thoddoo turtles, Thoddoo sandbank, Thoddoo farms, North Ari Atoll excursions",
         "image": "assets/island/vaau-magu.jpg",
-        "hero": {"slides": [('assets/island/vaau-magu.jpg', 'center 55%', 'Vaau Magu, the Wow Road'), ('assets/island/aisha-mosque.jpg', 'center 45%', 'Masjidhul Aisha, Valhu Magu'), ('assets/island/th-beach-palms.jpg', 'center 50%', 'Thoddoo bikini beach'), ('assets/il12.jpg', 'center 50%', 'The mosque dome from our rooftop'), ('assets/island/th-field-palm.jpg', 'center 50%', 'Fruit farms in the heart of the island')], "h1": "Thoddoo, <em>the green side</em>", "lead": "The Wow Road of palms, fruit farms, two bikini beaches and turtles on the reef."},
+        "hero": {"slides": [('assets/island/vaau-magu.jpg', 'center 55%', 'Vaau Magu, the Wow Road'), ('assets/island/aisha-mosque.jpg', 'center 45%', 'Masjidhul Aisha, Valhu Magu'), ('assets/unsplash/clear-beach.jpg', 'center 55%', 'Thoddoo bikini beach'), ('assets/il12.jpg', 'center 50%', 'The mosque dome from our rooftop'), ('assets/unsplash/farm-road-aerial.jpg', 'center 50%', 'Fruit farms in the heart of the island')], "h1": "Thoddoo, <em>the green side</em>", "lead": "The Wow Road of palms, fruit farms, two bikini beaches and turtles on the reef."},
         "parts": ["island-intro", "experiences", "contact-cta"],
     },
     {
@@ -98,7 +98,7 @@ PAGES = [
         "description": "How to get from Malé airport to Thoddoo: the new 20-minute seaplane, daily shared speedboats or the public ferry, check-in times and answers to common questions about staying at Thoddoo Island Life.",
         "keywords": "how to get to Thoddoo, Male to Thoddoo speedboat, Thoddoo seaplane, Thoddoo ferry, Thoddoo transfer, Thoddoo FAQ",
         "image": "assets/commons/old-boat.jpg",
-        "hero": {"slides": [('assets/island/seaplane.jpg', 'center 55%', 'Seaplane to Thoddoo, about 20 minutes'), ('assets/island/speedboat.jpg', 'center 55%', 'Shared speedboat from Malé airport'), ('assets/il47.jpg', 'center 60%', 'Arrive at Thoddoo Island Life'), ('assets/island/th-coast.jpg', 'center 50%', 'Thoddoo from the air')], "h1": "Plan <em>your trip</em>", "lead": "20 minutes by seaplane or about an hour by speedboat from Malé airport. Send us your flight time and we'll arrange it."},
+        "hero": {"slides": [('assets/island/seaplane.jpg', 'center 55%', 'Seaplane to Thoddoo, about 20 minutes'), ('assets/unsplash/speedboat-wake.jpg', 'center 60%', 'Shared speedboat from Malé airport'), ('assets/il47.jpg', 'center 60%', 'Arrive at Thoddoo Island Life'), ('assets/unsplash/island-aerial.jpg', 'center 50%', 'Thoddoo from the air')], "h1": "Plan <em>your trip</em>", "lead": "20 minutes by seaplane or about an hour by speedboat from Malé airport. Send us your flight time and we'll arrange it."},
         "parts": ["travel", "faq", "cta"],
         "faq_schema": True,
     },
@@ -108,7 +108,7 @@ PAGES = [
         "description": "Photos of Thoddoo Island Life: rooms, garden, food, beach dinners and the beaches, reefs and farms of Thoddoo island.",
         "keywords": "Thoddoo Island Life photos, Thoddoo guesthouse pictures, Thoddoo beach photos",
         "image": "assets/il13.jpg",
-        "hero": {"slides": [('assets/il15.jpg', '62% 50%', 'Our entrance'), ('assets/il14.jpg', 'center 55%', 'Garden terrace rooms'), ('assets/island/th-palm-shore.jpg', 'center 50%', 'Palms by the sea'), ('assets/island/aisha-mosque.jpg', 'center 45%', 'Masjidhul Aisha')], "h1": "Gallery", "lead": "Rooms, garden, food and island, as our guests see them."},
+        "hero": {"slides": [('assets/il15.jpg', '62% 50%', 'Our entrance'), ('assets/il14.jpg', 'center 55%', 'Garden terrace rooms'), ('assets/il44.jpg', 'center 55%', 'Thoddoo beach'), ('assets/island/aisha-mosque.jpg', 'center 45%', 'Masjidhul Aisha')], "h1": "Gallery", "lead": "Rooms, garden, food and island, as our guests see them."},
         "parts": ["gallery", "cta"],
     },
     {
@@ -117,7 +117,7 @@ PAGES = [
         "description": "Contact Thoddoo Island Life on WhatsApp to check availability and book direct. Address: Sabudheleemage, Dhilbahaaru Magu, Thoddoo 09010, Maldives.",
         "keywords": "book Thoddoo guesthouse, Thoddoo Island Life contact, Thoddoo Island Life WhatsApp, Thoddoo Island Life address",
         "image": "assets/il15.jpg",
-        "hero": {"slides": [('assets/il15.jpg', '62% 50%', 'Sabudheleemage, Dhilbahaaru Magu'), ('assets/il02.jpg', 'center 55%', 'Our garden'), ('assets/island/aisha-mosque.jpg', 'center 45%', "Masjidhul Aisha, in the village centre"), ('assets/island/bikini-beach.jpg', 'center 50%', "Bikini beach, 6 minutes' walk")], "h1": "Contact &amp; <em>book direct</em>", "lead": "Send your dates and we'll reply personally on WhatsApp."},
+        "hero": {"slides": [('assets/il15.jpg', '62% 50%', 'Sabudheleemage, Dhilbahaaru Magu'), ('assets/il02.jpg', 'center 55%', 'Our garden'), ('assets/island/aisha-mosque.jpg', 'center 45%', "Masjidhul Aisha, in the village centre"), ('assets/il44.jpg', 'center 55%', "Thoddoo beach, 6 minutes' walk")], "h1": "Contact &amp; <em>book direct</em>", "lead": "Send your dates and we'll reply personally on WhatsApp."},
         "parts": ["about"],
     },
 ]
@@ -131,7 +131,7 @@ EXTRA_PAGES = [
         "keywords": "Thoddoo Island Life privacy policy",
         "image": "assets/il15.jpg",
         "label": "Privacy",
-        "hero": {"slides": [('assets/il02.jpg', 'center 55%', 'Our garden'), ('assets/island/th-palm-avenue.jpg', 'center 60%', 'Palm avenue')], "h1": "Privacy &amp; <em>cookies</em>", "lead": "Short and simple: what this website stores and why."},
+        "hero": {"slides": [('assets/il02.jpg', 'center 55%', 'Our garden'), ('assets/unsplash/palm-road.jpg', 'center 60%', 'Palm avenue')], "h1": "Privacy &amp; <em>cookies</em>", "lead": "Short and simple: what this website stores and why."},
         "parts": ["privacy"],
     },
     {
@@ -141,7 +141,7 @@ EXTRA_PAGES = [
         "keywords": "Thoddoo photos credits",
         "image": "assets/commons/boat-lagoon.jpg",
         "label": "Photo credits",
-        "hero": {"slides": [('assets/island/th-coast.jpg', 'center 50%', 'Thoddoo coastline'), ('assets/commons/palms-sky.jpg', 'center 50%', 'Coconut palms')], "h1": "Photo <em>credits</em>", "lead": "Thank you to the photographers who share their Thoddoo photos under free licences."},
+        "hero": {"slides": [('assets/unsplash/island-aerial.jpg', 'center 50%', 'Thoddoo from the air'), ('assets/commons/palms-sky.jpg', 'center 50%', 'Coconut palms')], "h1": "Photo <em>credits</em>", "lead": "Thank you to the photographers who share their Thoddoo photos under free licences."},
         "parts": ["credits"],
     },
     {
@@ -152,7 +152,7 @@ EXTRA_PAGES = [
         "image": "assets/il15.jpg",
         "label": "Not found",
         "noindex": True,
-        "hero": {"slides": [('assets/island/th-sunset-sky.jpg', 'center 60%', 'Sunset over Thoddoo'), ('assets/island/hero-sandbank.jpg', 'center 50%', 'A sandbank near Thoddoo')], "h1": "Lost <em>at sea?</em>", "lead": "This page doesn't exist. Let's get you back to the island."},
+        "hero": {"slides": [('assets/il19.jpg', 'center 55%', 'Sunset over Thoddoo'), ('assets/island/hero-sandbank.jpg', 'center 50%', 'A sandbank near Thoddoo')], "h1": "Lost <em>at sea?</em>", "lead": "This page doesn't exist. Let's get you back to the island."},
         "parts": ["notfound"],
     },
 ]
@@ -415,7 +415,7 @@ FOOTER = f"""<footer class="footer">
       <a href="{TRIPADVISOR_URL}" target="_blank" rel="noopener">Tripadvisor</a>
     </div>
   </div>
-  <p class="copy container">© <span id="year"></span> {NAME} · Thoddoo, Alif Alif Atoll, Maldives · Island photos: Velaa Getaways and Wikimedia Commons contributors, <a href="credits.html">photo credits</a> · <a href="privacy.html">Privacy</a></p>
+  <p class="copy container">© <span id="year"></span> {NAME} · Thoddoo, Alif Alif Atoll, Maldives · Island photos: Velaa Getaways, Unsplash and Wikimedia Commons photographers, <a href="credits.html">photo credits</a> · <a href="privacy.html">Privacy</a></p>
 </footer>
 
 <a class="wa-float" href="#" data-wa aria-label="Chat with us on WhatsApp"><i class="ic ic-wa"></i></a>
@@ -462,9 +462,11 @@ FOOTER = f"""<footer class="footer">
 
 
 def write_credits_part():
-    credits = json.loads((ROOT / "assets" / "commons" / "credits.json").read_text())
+    credits = json.loads((ROOT / "assets" / "unsplash" / "credits.json").read_text()) + \
+        json.loads((ROOT / "assets" / "commons" / "credits.json").read_text())
     lic_url = {"CC BY 3.0": "https://creativecommons.org/licenses/by/3.0/",
-               "CC BY 2.0": "https://creativecommons.org/licenses/by/2.0/"}
+               "CC BY 2.0": "https://creativecommons.org/licenses/by/2.0/",
+               "Unsplash License": "https://unsplash.com/license"}
     rows = "\n".join(
         f'      <li><img src="{c["file"]}" alt="" loading="lazy"><div><strong>{html.escape(c["title"].rsplit(".", 1)[0])}</strong>'
         f'<span>Photo: {html.escape(c["artist"])} · <a href="{lic_url.get(c["license"], "https://creativecommons.org/licenses/")}" target="_blank" rel="noopener license">{c["license"]}</a>'
@@ -472,9 +474,9 @@ def write_credits_part():
         for c in credits)
     (PARTS / "credits.html").write_text(f"""<section class="section">
   <div class="container narrow reveal">
-    <p>All photos of the guesthouse, its rooms and its food belong to {NAME}. Photos of Thoddoo's landmarks, beaches, farms and transfers are courtesy of our partner
-    <a href="https://www.velaagetaways.com/" target="_blank" rel="noopener">Velaa Getaways</a>, Thoddoo. The other island photos below come from
-    <a href="https://commons.wikimedia.org/" target="_blank" rel="noopener">Wikimedia Commons</a> and are used under Creative Commons licences, which allow use with credit to the photographer.</p>
+    <p>All photos of the guesthouse, its rooms and its food belong to {NAME}. Photos of Masjidhul Aisha, Vaau Magu, the reef, the farms and the seaplane are courtesy of our partner
+    <a href="https://www.velaagetaways.com/" target="_blank" rel="noopener">Velaa Getaways</a>, Thoddoo. The photos listed below come from <a href="https://unsplash.com/" target="_blank" rel="noopener">Unsplash</a> (free to use) and
+    <a href="https://commons.wikimedia.org/" target="_blank" rel="noopener">Wikimedia Commons</a> (Creative Commons licences, which allow use with credit to the photographer).</p>
     <ul class="credits">
 {rows}
     </ul>
