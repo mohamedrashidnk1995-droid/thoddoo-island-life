@@ -60,6 +60,31 @@ $$('#navLinks a').forEach(a => a.addEventListener('click', () => {
   menuBtn.setAttribute('aria-expanded', 'false');
 }));
 
+/* ---------- Maldives time (MVT, UTC+5) in the top bar ---------- */
+const mvt = $$('[data-mvt]');
+const tickMVT = () => {
+  const t = new Date(Date.now() + 5 * 3600e3);
+  const txt = String(t.getUTCHours()).padStart(2, '0') + ':' + String(t.getUTCMinutes()).padStart(2, '0');
+  mvt.forEach(el => (el.textContent = txt));
+};
+if (mvt.length) { tickMVT(); setInterval(tickMVT, 15000); }
+
+/* ---------- Page banner slideshow ---------- */
+const ph = $('.page-hero');
+if (ph) {
+  const slides = $$('.ph-slide', ph), dots = $$('.ph-dots button', ph), cap = $('.ph-cap', ph);
+  let cur = 0, timer;
+  const show = i => {
+    slides[cur].classList.remove('on'); dots[cur] && dots[cur].classList.remove('on');
+    cur = (i + slides.length) % slides.length;
+    slides[cur].classList.add('on'); dots[cur] && dots[cur].classList.add('on');
+    if (cap) { cap.style.opacity = 0; setTimeout(() => { cap.textContent = slides[cur].dataset.cap; cap.style.opacity = 1; }, 300); }
+  };
+  const start = () => { clearInterval(timer); if (slides.length > 1) timer = setInterval(() => show(cur + 1), 6000); };
+  dots.forEach((d, i) => d.addEventListener('click', () => { show(i); start(); }));
+  start();
+}
+
 /* ---------- Reveal on scroll ---------- */
 const revealer = new IntersectionObserver(entries => {
   entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); revealer.unobserve(e.target); } });
@@ -120,7 +145,7 @@ const GALLERY = {
   rooms: ['il05', 'il80', 'il63', 'il04', 'il09', 'il64', 'il06', 'il58', 'il60', 'il93', 'il07', 'il77', 'il94', 'il57', 'il08', 'il79', 'il92', 'il76', 'il66', 'il68', 'il72', 'il78', 'il95', 'il59'],
   guesthouse: ['il15', 'il13', 'il02', 'il11', 'il14', 'il96', 'il01', 'il47', 'il10', 'il62', 'il48', 'il61', 'il03'],
   food: ['beach-dinner/sunset-canopy', 'beach-dinner/night-canopy', 'il75', 'il70', 'il49', 'il24', 'il33', 'il23', 'il73', 'il36', 'il71', 'il85', 'il89', 'il86', 'il90', 'il29', 'il35', 'il21', 'il22', 'il30'],
-  island: ['commons/boat-lagoon', 'commons/boat-beach', 'commons/reef-fish', 'commons/palm-path', 'commons/farms', 'commons/sunset-sea', 'commons/beach-jungle', 'commons/boat-turquoise', 'commons/jungle-path', 'commons/rocky-beach', 'commons/mosque-street', 'commons/farm-palms', 'commons/sunset-clouds', 'commons/old-boat', 'commons/island-road', 'commons/coconut-grove', 'commons/boat-shore', 'commons/palms-sky', 'commons/palm-meadow', 'commons/beach-shade'],
+  island: ['island/vaau-magu', 'island/aisha-mosque', 'island/th-beach-palms', 'island/th-turtle', 'island/beach-swing', 'island/th-palm-avenue', 'island/th-field-palm', 'island/hero-sandbank', 'island/th-sunset-palm', 'island/watermelon', 'island/bikini-beach', 'island/th-coast', 'commons/boat-lagoon', 'commons/boat-beach', 'commons/reef-fish', 'commons/palm-path', 'commons/farms', 'commons/sunset-sea', 'commons/beach-jungle', 'commons/boat-turquoise', 'commons/jungle-path', 'commons/rocky-beach', 'commons/mosque-street', 'commons/farm-palms', 'commons/sunset-clouds', 'commons/old-boat', 'commons/island-road', 'commons/coconut-grove', 'commons/boat-shore', 'commons/palms-sky', 'commons/palm-meadow', 'commons/beach-shade'],
 };
 const LABEL = RU
   ? { rooms: 'Номера', guesthouse: 'Гестхаус', food: 'Еда и ужины на пляже', island: 'Остров Тодду' }
@@ -130,7 +155,7 @@ if (masonry) {
   const moreBtn = $('#moreBtn');
   let filter = 'all', shown = 20;
   const currentList = () => {
-    const cap = (k, src) => src.startsWith('commons/') ? `${LABEL[k]} · ${RU ? 'Фото' : 'Photo'}: ${src === 'commons/boat-lagoon' ? 'Alessandro Caproni, CC BY 2.0' : 'Alx R, CC BY 3.0'}` : LABEL[k];
+    const cap = (k, src) => src.startsWith('island/') ? `${LABEL[k]} · ${RU ? 'Фото' : 'Photo'}: Velaa Getaways` : src.startsWith('commons/') ? `${LABEL[k]} · ${RU ? 'Фото' : 'Photo'}: ${src === 'commons/boat-lagoon' ? 'Alessandro Caproni, CC BY 2.0' : 'Alx R, CC BY 3.0'}` : LABEL[k];
     if (filter !== 'all') return GALLERY[filter].map(src => ({ src, cap: cap(filter, src) }));
     const out = [], keys = Object.keys(GALLERY), max = Math.max(...keys.map(k => GALLERY[k].length));
     for (let i = 0; i < max; i++) keys.forEach(k => GALLERY[k][i] && out.push({ src: GALLERY[k][i], cap: cap(k, GALLERY[k][i]) }));
@@ -141,7 +166,7 @@ if (masonry) {
     masonry.innerHTML = '';
     list.slice(0, shown).forEach((item, i) => {
       const b = document.createElement('button');
-      b.innerHTML = `<img src="${P(item.src)}" alt="${item.cap}, Thoddoo Island Life" loading="lazy">`;
+      b.innerHTML = `<img src="${item.src.startsWith('island/') ? P(item.src + '-sm') : P(item.src)}" alt="${item.cap}, Thoddoo Island Life" loading="lazy">`;
       b.onclick = () => openLB(list, i);
       masonry.appendChild(b);
     });
@@ -188,9 +213,10 @@ $$('form').forEach(f => {
 const quick = $('#quickBook');
 if (quick) quick.addEventListener('submit', e => {
   e.preventDefault();
-  const q = quick.elements, g = q.guests.value;
-  const kids = (g.match(/(\d) child/) || [0, 0])[1];
-  const qs = new URLSearchParams({ in: q.in.value, out: q.out.value, adults: parseInt(g, 10) || 2, kids });
+  const q = quick.elements;
+  const adults = Math.max(1, parseInt(q.adults.value, 10) || 1);
+  const kids = Math.max(0, parseInt(q.kids.value, 10) || 0);
+  const qs = new URLSearchParams({ in: q.in.value, out: q.out.value, adults, kids });
   track('check_availability', { from: 'home_hero' });
   location.href = `contact.html?${qs}#book`;
 });

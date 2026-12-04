@@ -1,11 +1,13 @@
 <section class="hero">
-  <img class="hero-media" src="assets/commons/boat-lagoon.jpg" alt="Traditional wooden boat in the turquoise lagoon of Thoddoo" fetchpriority="high" style="object-position:66% 55%">
+  <video class="hero-media" autoplay muted loop playsinline preload="auto" poster="assets/hero-slow-poster.jpg" aria-hidden="true">
+    <source src="assets/hero-slow.mp4" type="video/mp4">
+  </video>
   <div class="hero-shade"></div>
   <div class="hero-inner container">
-    <img class="hero-logo" src="assets/logo.png" alt="Thoddoo Island Life logo" width="120" height="120">
+    <img class="hero-logo" src="assets/logo.png" alt="Thoddoo Island Life logo" width="92" height="92">
     <p class="eyebrow light">Experience the local life · Thoddoo · Maldives</p>
     <h1>Your island home <em>in the Maldives</em></h1>
-    <p class="hero-lead">A small, locally run guesthouse in the garden island of Thoddoo. Quiet rooms around a green garden, fresh fruit at breakfast, and a host who arranges your boat, bikes and snorkelling trips for you.</p>
+    <p class="hero-lead">A small, locally run guesthouse on the garden island of Thoddoo. Quiet rooms around a tropical garden, fresh fruit at breakfast, and the bikini beach just a 6-minute walk away.</p>
     <div class="hero-score">
       <span class="score-badge">9.0</span>
       <span><strong>Wonderful</strong> · 183 Booking.com reviews<br><small>Staff rated 9.5 / 10</small></span>
@@ -15,22 +17,20 @@
       <a class="btn btn-ghost" href="rooms.html">See the rooms</a>
     </div>
   </div>
+  <span class="hero-scroll" aria-hidden="true"></span>
 
-  <form class="quickbook container" id="quickBook" autocomplete="off">
+  <form class="quickbook" id="quickBook" autocomplete="off">
     <label>Check-in<input type="date" name="in" required></label>
     <label>Check-out<input type="date" name="out" required></label>
-    <label>Guests
-      <select name="guests">
-        <option value="1 adult">1 adult</option><option value="2 adults" selected>2 adults</option><option value="2 adults + 1 child">2 adults + 1 child</option><option value="2 adults + 2 children">2 adults + 2 children</option><option value="3 adults">3 adults</option><option value="4 adults">4 adults</option>
-      </select>
-    </label>
-    <button class="btn btn-dark" type="submit">Check availability</button>
+    <label>Adults<input type="number" name="adults" min="1" max="10" value="1" inputmode="numeric" required></label>
+    <label>Children<input type="number" name="kids" min="0" max="8" value="0" inputmode="numeric"></label>
+    <button class="btn btn-dark qb-btn" type="submit">Check availability</button>
   </form>
 </section>
 
 <!-- Trust strip -->
 <ul class="perks container" aria-label="Why book direct">
-  <li><i class="ic ic-tag"></i>Message us directly to book</li>
+  <li><i class="ic ic-wave"></i>6-minute walk to the bikini beach</li>
   <li><i class="ic ic-boat"></i>Harbour pick-up &amp; transfers arranged</li>
   <li><i class="ic ic-cup"></i>Breakfast with fresh island fruit</li>
   <li><i class="ic ic-wifi"></i>Free Wi-Fi, rated 9.4</li>
