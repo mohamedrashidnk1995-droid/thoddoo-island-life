@@ -114,19 +114,20 @@ Object.entries(ROOM_SETS).forEach(([key, list]) => {
 /* ---------- Gallery page ---------- */
 const GALLERY = {
   rooms: ['il05', 'il80', 'il63', 'il04', 'il09', 'il64', 'il06', 'il58', 'il60', 'il93', 'il07', 'il77', 'il94', 'il57', 'il08', 'il79', 'il92', 'il76', 'il66', 'il68', 'il72', 'il78', 'il95', 'il59'],
-  guesthouse: ['il15', 'il13', 'il02', 'il11', 'il14', 'il96', 'il01', 'il47', 'il10', 'il62', 'il48', 'il61', 'il03', 'il26', 'il81'],
-  food: ['il75', 'il70', 'il49', 'il24', 'il33', 'il16', 'il23', 'il73', 'il36', 'il71', 'il85', 'il28', 'il89', 'il34', 'il86', 'il40', 'il67', 'il41', 'il90', 'il25', 'il74', 'il32'],
-  island: ['thoddoo-lagoon', 'il52', 'il53', 'thoddoo-turtle', 'il29', 'il18', 'il37', 'thoddoo-beach-aerial', 'il17', 'il20', 'thoddoo-farms', 'il51', 'il50', 'il43', 'il56', 'thoddoo-palm-path', 'il45', 'il35', 'il21', 'il54', 'il39', 'thoddoo-sunset-beach', 'il46', 'il19', 'il44', 'il27', 'il12', 'il55', 'il31', 'il38', 'thoddoo-farm-lane', 'il87', 'il88', 'il84', 'il22', 'il42', 'thoddoo-speedboat', 'il30', 'thoddoo-aerial', 'thoddoo-palm-sunset', 'thoddoo-lagoon-beach'],
+  guesthouse: ['il15', 'il13', 'il02', 'il11', 'il14', 'il96', 'il01', 'il47', 'il10', 'il62', 'il48', 'il61', 'il03'],
+  food: ['il75', 'il70', 'il49', 'il24', 'il33', 'il23', 'il73', 'il36', 'il71', 'il85', 'il89', 'il86', 'il90', 'il29', 'il35', 'il21', 'il22', 'il30'],
+  island: ['commons/boat-lagoon', 'commons/boat-beach', 'commons/reef-fish', 'commons/palm-path', 'commons/farms', 'commons/sunset-sea', 'commons/beach-jungle', 'commons/boat-turquoise', 'commons/jungle-path', 'commons/rocky-beach', 'commons/mosque-street', 'commons/farm-palms', 'commons/sunset-clouds', 'commons/old-boat', 'commons/island-road', 'commons/coconut-grove', 'commons/boat-shore', 'commons/palms-sky', 'commons/palm-meadow', 'commons/beach-shade'],
 };
-const LABEL = { rooms: 'Rooms', guesthouse: 'Guesthouse', food: 'Food & dining', island: 'Island & trips' };
+const LABEL = { rooms: 'Rooms', guesthouse: 'Guesthouse', food: 'Food & beach dinners', island: 'Thoddoo island' };
 const masonry = $('#masonry');
 if (masonry) {
   const moreBtn = $('#moreBtn');
   let filter = 'all', shown = 20;
   const currentList = () => {
-    if (filter !== 'all') return GALLERY[filter].map(src => ({ src, cap: LABEL[filter] }));
+    const cap = (k, src) => src.startsWith('commons/') ? `${LABEL[k]} · Photo: ${src === 'commons/boat-lagoon' ? 'Alessandro Caproni, CC BY 2.0' : 'Alx R, CC BY 3.0'}` : LABEL[k];
+    if (filter !== 'all') return GALLERY[filter].map(src => ({ src, cap: cap(filter, src) }));
     const out = [], keys = Object.keys(GALLERY), max = Math.max(...keys.map(k => GALLERY[k].length));
-    for (let i = 0; i < max; i++) keys.forEach(k => GALLERY[k][i] && out.push({ src: GALLERY[k][i], cap: LABEL[k] }));
+    for (let i = 0; i < max; i++) keys.forEach(k => GALLERY[k][i] && out.push({ src: GALLERY[k][i], cap: cap(k, GALLERY[k][i]) }));
     return out;
   };
   const render = () => {

@@ -51,7 +51,7 @@ PAGES = [
         "title": "Thoddoo Island Life | Guesthouse on Thoddoo Island, Maldives",
         "description": "Thoddoo Island Life is a locally run guesthouse on Thoddoo island, Maldives: garden and balcony rooms, fresh-fruit breakfasts, harbour pick-up and island trips, a 6-minute walk from the beach.",
         "keywords": "Thoddoo Island Life, Thoddoo guesthouse, guesthouse Thoddoo Maldives, where to stay in Thoddoo, Thoddoo hotel, Alif Alif Atoll guesthouse, budget Maldives local island, Thoddoo bikini beach",
-        "image": "assets/thoddoo-lagoon.jpg",
+        "image": "assets/il15.jpg",
         "parts": ["hero", "welcome", "hosts", "three-reasons", "rooms-teaser", "island-banner", "exp-teaser", "reviews", "cta"],
     },
     {
@@ -77,8 +77,8 @@ PAGES = [
         "title": "Thoddoo Island & Things to Do | Thoddoo Island Life",
         "description": "Discover Thoddoo, the garden island of the Maldives: snorkelling with turtles, manta trips, sandbank picnics, fruit farms, bikes and sunset fishing, arranged by Thoddoo Island Life.",
         "keywords": "Thoddoo island, things to do in Thoddoo, Thoddoo snorkelling, Thoddoo turtles, Thoddoo sandbank, Thoddoo farms, North Ari Atoll excursions",
-        "image": "assets/thoddoo-beach-aerial.jpg",
-        "hero": {"img": "assets/thoddoo-beach-aerial.jpg", "pos": "center 45%", "h1": "Thoddoo, <em>the garden island</em>", "lead": "Fruit farms in the middle, white beaches all around and turtles on the reef."},
+        "image": "assets/commons/boat-beach.jpg",
+        "hero": {"img": "assets/commons/boat-beach.jpg", "pos": "center 45%", "h1": "Thoddoo, <em>the garden island</em>", "lead": "Fruit farms in the middle, white beaches all around and turtles on the reef."},
         "parts": ["island-intro", "experiences", "contact-cta"],
     },
     {
@@ -86,8 +86,8 @@ PAGES = [
         "title": "Plan Your Trip: How to Get to Thoddoo | Thoddoo Island Life",
         "description": "How to get from Malé airport to Thoddoo by speedboat, seaplane or public ferry, check-in times and answers to common questions about staying at Thoddoo Island Life.",
         "keywords": "how to get to Thoddoo, Male to Thoddoo speedboat, Thoddoo seaplane, Thoddoo ferry, Thoddoo transfer, Thoddoo FAQ",
-        "image": "assets/thoddoo-speedboat.jpg",
-        "hero": {"img": "assets/thoddoo-speedboat.jpg", "pos": "center 60%", "h1": "Plan <em>your trip</em>", "lead": "About an hour from Malé airport. Send us your flight time and we'll arrange the boat."},
+        "image": "assets/commons/old-boat.jpg",
+        "hero": {"img": "assets/commons/old-boat.jpg", "pos": "center 55%", "h1": "Plan <em>your trip</em>", "lead": "About an hour from Malé airport. Send us your flight time and we'll arrange the boat."},
         "parts": ["travel", "faq", "cta"],
         "faq_schema": True,
     },
@@ -124,6 +124,16 @@ EXTRA_PAGES = [
         "parts": ["privacy"],
     },
     {
+        "file": "credits.html",
+        "title": "Photo Credits | Thoddoo Island Life",
+        "description": "Credits and licences for the Thoddoo island photos used on the Thoddoo Island Life website.",
+        "keywords": "Thoddoo photos credits",
+        "image": "assets/commons/boat-lagoon.jpg",
+        "label": "Photo credits",
+        "hero": {"img": "assets/commons/palms-sky.jpg", "pos": "center 50%", "h1": "Photo <em>credits</em>", "lead": "Thank you to the photographers who share their Thoddoo photos under free licences."},
+        "parts": ["credits"],
+    },
+    {
         "file": "404.html",
         "title": "Page not found | Thoddoo Island Life",
         "description": "This page could not be found.",
@@ -131,7 +141,7 @@ EXTRA_PAGES = [
         "image": "assets/il15.jpg",
         "label": "Not found",
         "noindex": True,
-        "hero": {"img": "assets/thoddoo-sunset-beach.jpg", "pos": "center 60%", "h1": "Lost <em>at sea?</em>", "lead": "This page doesn't exist. Let's get you back to the island."},
+        "hero": {"img": "assets/commons/sunset-sea.jpg", "pos": "center 60%", "h1": "Lost <em>at sea?</em>", "lead": "This page doesn't exist. Let's get you back to the island."},
         "parts": ["notfound"],
     },
 ]
@@ -215,7 +225,7 @@ def head(page):
     e = html.escape
     img = SITE_URL + page["image"]
     verify = f'\n<meta name="google-site-verification" content="{e(GOOGLE_SITE_VERIFICATION)}">' if GOOGLE_SITE_VERIFICATION else ""
-    pre = page.get("hero", {}).get("img") or ("assets/hero-thoddoo-poster.jpg" if page["file"] == "index.html" else "")
+    pre = page.get("hero", {}).get("img") or ("assets/commons/boat-lagoon.jpg" if page["file"] == "index.html" else "")
     preload = f'\n<link rel="preload" as="image" href="{pre}" fetchpriority="high">' if pre else ""
     return f"""<!DOCTYPE html>
 <html lang="en">
@@ -320,7 +330,7 @@ FOOTER = f"""<footer class="footer">
       <a href="{TRIPADVISOR_URL}" target="_blank" rel="noopener">Tripadvisor</a>
     </div>
   </div>
-  <p class="copy container">© <span id="year"></span> {NAME} · Thoddoo, Alif Alif Atoll, Maldives</p>
+  <p class="copy container">© <span id="year"></span> {NAME} · Thoddoo, Alif Alif Atoll, Maldives · Island photos: Alx R and Alessandro Caproni via Wikimedia Commons (CC BY), <a href="credits.html">photo credits</a> · <a href="privacy.html">Privacy</a></p>
 </footer>
 
 <a class="wa-float" href="#" data-wa aria-label="Chat with us on WhatsApp"><i class="ic ic-wa"></i></a>
@@ -339,7 +349,7 @@ FOOTER = f"""<footer class="footer">
 <div class="popup" id="popup" hidden role="dialog" aria-modal="true" aria-labelledby="popupTitle">
   <div class="popup-card">
     <button class="lb-close dark" aria-label="Close">×</button>
-    <img src="assets/thoddoo-lagoon.jpg" alt="Turquoise lagoon and white beach on Thoddoo" loading="lazy">
+    <img src="assets/il04.jpg" alt="Bright deluxe room with a king bed and garden window" loading="lazy">
     <div>
       <p class="eyebrow">Best rate guaranteed</p>
       <h3 id="popupTitle">Book direct <em>&amp; save</em></h3>
@@ -366,7 +376,29 @@ FOOTER = f"""<footer class="footer">
 """
 
 
+def write_credits_part():
+    credits = json.loads((ROOT / "assets" / "commons" / "credits.json").read_text())
+    lic_url = {"CC BY 3.0": "https://creativecommons.org/licenses/by/3.0/",
+               "CC BY 2.0": "https://creativecommons.org/licenses/by/2.0/"}
+    rows = "\n".join(
+        f'      <li><img src="{c["file"]}" alt="" loading="lazy"><div><strong>{html.escape(c["title"].rsplit(".", 1)[0])}</strong>'
+        f'<span>Photo: {html.escape(c["artist"])} · <a href="{lic_url.get(c["license"], "https://creativecommons.org/licenses/")}" target="_blank" rel="noopener license">{c["license"]}</a>'
+        f' · <a href="{c["source"]}" target="_blank" rel="noopener">Source</a></span><small>Resized and cropped for this website.</small></div></li>'
+        for c in credits)
+    (PARTS / "credits.html").write_text(f"""<section class="section">
+  <div class="container narrow reveal">
+    <p>All photos of the guesthouse, its rooms and its food belong to {NAME}. The island photos below come from
+    <a href="https://commons.wikimedia.org/" target="_blank" rel="noopener">Wikimedia Commons</a> and are used under Creative Commons licences, which allow use with credit to the photographer.</p>
+    <ul class="credits">
+{rows}
+    </ul>
+  </div>
+</section>
+""")
+
+
 def build():
+    write_credits_part()
     labels = dict(NAV)
     for page in PAGES + EXTRA_PAGES:
         label = page.get("label") or labels[page["file"]]
