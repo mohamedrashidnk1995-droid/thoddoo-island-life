@@ -15,7 +15,7 @@ ROOT = Path(__file__).resolve().parent.parent
 PARTS = ROOT / "src" / "parts"
 
 # ---- Change this when the site gets its own domain (keep the trailing slash) ----
-SITE_URL = "https://mohamedrashidnk1995-droid.github.io/thoddoo-island-life/"
+SITE_URL = "https://thoddooislandlife.github.io/"
 
 # ---- Google Search Console: paste the code from the "HTML tag" verification method ----
 #      (only the content="..." value), then rebuild. Leave empty if you verify by DNS.

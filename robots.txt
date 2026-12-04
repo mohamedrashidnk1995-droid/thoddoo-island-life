@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://mohamedrashidnk1995-droid.github.io/thoddoo-island-life/sitemap.xml
+Sitemap: https://thoddooislandlife.github.io/sitemap.xml
