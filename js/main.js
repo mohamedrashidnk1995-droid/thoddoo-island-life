@@ -4,7 +4,9 @@
    country code, e.g. '9607771234'. Until it is set, booking
    buttons open the Booking.com page instead.
    ========================================================== */
-const WHATSAPP_NUMBER = '';
+const WHATSAPP_NUMBER = '';   // e.g. '9607771234'
+const VIBER_NUMBER = '';      // leave empty to use the WhatsApp number
+const INSTAGRAM_URL = '';     // e.g. 'https://www.instagram.com/thoddooislandlife/'
 const BOOKING_URL = 'https://www.booking.com/hotel/mv/thoddoo-island-life.html';
 const POPUP_DELAY_MS = 6000; // book-direct popup appears this long after the page opens
 
@@ -43,6 +45,10 @@ $$('[data-wa]').forEach(a => {
 if (WHATSAPP_NUMBER) {
   $$('.wa-text').forEach(a => (a.textContent = '+' + WHATSAPP_NUMBER.replace(/^(\d{3})(\d{3})(\d+)/, '$1 $2 $3')));
 }
+
+const viber = VIBER_NUMBER || WHATSAPP_NUMBER;
+$$('[data-viber]').forEach(a => { if (viber) a.href = `viber://chat?number=%2B${viber}`; else a.hidden = true; });
+$$('[data-ig]').forEach(a => { if (INSTAGRAM_URL) a.href = INSTAGRAM_URL; else a.hidden = true; });
 
 /* ---------- Header & menu ---------- */
 const header = $('.site-header');
@@ -142,7 +148,7 @@ Object.entries(ROOM_SETS).forEach(([key, list]) => {
 /* ---------- Gallery page ---------- */
 const GALLERY = {
   rooms: ['il05', 'il80', 'il63', 'il04', 'il09', 'il64', 'il06', 'il58', 'il60', 'il93', 'il07', 'il77', 'il94', 'il57', 'il08', 'il79', 'il92', 'il76', 'il66', 'il68', 'il72', 'il78', 'il95', 'il59'],
-  guesthouse: ['il15', 'il13', 'il02', 'il11', 'il14', 'il96', 'il01', 'il47', 'il10', 'il62', 'il48', 'il61', 'il03'],
+  guesthouse: ['il15', 'il13', 'il11', 'il14', 'il96', 'il01', 'il47', 'il10', 'il62', 'il48', 'il61', 'il03'],
   food: ['beach-dinner/sunset-canopy', 'beach-dinner/night-canopy', 'il75', 'il70', 'il49', 'il24', 'il33', 'il23', 'il73', 'il36', 'il71', 'il85', 'il89', 'il86', 'il90', 'il29', 'il35', 'il21', 'il22', 'il30'],
   island: ['unsplash/island-aerial', 'island/vaau-magu', 'unsplash/beach-aerial', 'island/aisha-mosque', 'unsplash/clear-beach', 'il19', 'unsplash/farm-road-aerial', 'island/th-turtle', 'unsplash/swing-sunset', 'il38', 'unsplash/palm-road', 'unsplash/speedboat-wake', 'il44', 'island/watermelon', 'il20', 'island/hero-sandbank', 'island/seaplane'],
 };
@@ -213,8 +219,8 @@ const quick = $('#quickBook');
 if (quick) {
   const fmt = v => new Date(v + 'T00:00').toLocaleDateString(RU ? 'ru-RU' : 'en-GB', { weekday: 'short', day: 'numeric', month: 'short' });
   $$('.qb-date', quick).forEach(l => {
-    const inp = $('input', l), b = $('b', l);
-    const sync = () => { b.textContent = inp.value ? fmt(inp.value) : b.dataset.ph; l.classList.toggle('set', !!inp.value); };
+    const inp = $('input', l), b = $('b', l), ph = b.textContent;
+    const sync = () => { b.textContent = inp.value ? fmt(inp.value) : ph; l.classList.toggle('set', !!inp.value); };
     inp.addEventListener('change', () => setTimeout(() => $$('.qb-date', quick).forEach(x => x._sync && x._sync()), 0));
     l._sync = sync;
     l.addEventListener('click', e => { if (e.target !== inp) { e.preventDefault(); } try { inp.showPicker(); } catch (_) { inp.focus(); } });

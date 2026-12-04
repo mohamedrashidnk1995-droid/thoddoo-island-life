@@ -117,7 +117,7 @@ PAGES = [
         "description": "Contact Thoddoo Island Life on WhatsApp to check availability and book direct. Address: Sabudheleemage, Dhilbahaaru Magu, Thoddoo 09010, Maldives.",
         "keywords": "book Thoddoo guesthouse, Thoddoo Island Life contact, Thoddoo Island Life WhatsApp, Thoddoo Island Life address",
         "image": "assets/il15.jpg",
-        "hero": {"slides": [('assets/il15.jpg', '62% 50%', 'Sabudheleemage, Dhilbahaaru Magu'), ('assets/il02.jpg', 'center 55%', 'Our garden'), ('assets/island/aisha-mosque.jpg', 'center 45%', "Masjidhul Aisha, in the village centre"), ('assets/il44.jpg', 'center 55%', "Thoddoo beach, 6 minutes' walk")], "h1": "Contact &amp; <em>book direct</em>", "lead": "Send your dates and we'll reply personally on WhatsApp."},
+        "hero": {"slides": [('assets/il15.jpg', '62% 50%', 'Sabudheleemage, Dhilbahaaru Magu'), ('assets/il13.jpg', 'center 55%', 'Our garden'), ('assets/island/aisha-mosque.jpg', 'center 45%', "Masjidhul Aisha, in the village centre"), ('assets/il44.jpg', 'center 55%', "Thoddoo beach, 6 minutes' walk")], "h1": "Contact &amp; <em>book direct</em>", "lead": "Send your dates and we'll reply personally on WhatsApp."},
         "parts": ["about"],
     },
 ]
@@ -131,7 +131,7 @@ EXTRA_PAGES = [
         "keywords": "Thoddoo Island Life privacy policy",
         "image": "assets/il15.jpg",
         "label": "Privacy",
-        "hero": {"slides": [('assets/il02.jpg', 'center 55%', 'Our garden'), ('assets/unsplash/palm-road.jpg', 'center 60%', 'Palm avenue')], "h1": "Privacy &amp; <em>cookies</em>", "lead": "Short and simple: what this website stores and why."},
+        "hero": {"slides": [('assets/il13.jpg', 'center 55%', 'Our garden'), ('assets/unsplash/palm-road.jpg', 'center 60%', 'Palm avenue')], "h1": "Privacy &amp; <em>cookies</em>", "lead": "Short and simple: what this website stores and why."},
         "parts": ["privacy"],
     },
     {
@@ -342,7 +342,7 @@ def header(page, lang="en"):
   <nav class="nav" aria-label="Main">
     <a class="brand" href="index.html" aria-label="{NAME}, home">
       <img class="brand-mark" src="assets/logo-180.png" alt="" width="52" height="52">
-      <span class="brand-text"><b>Thoddoo Island Life</b><small>Guesthouse · Maldives</small></span>
+      <span class="brand-text"><b>Thoddoo Island Life</b><small>Maldives</small></span>
     </a>
     <ul class="nav-links" id="navLinks">
 {links}
@@ -397,7 +397,7 @@ FOOTER = f"""<footer class="footer">
   </div>
   <div class="container foot-grid">
     <div class="foot-brand">
-      <a class="brand light" href="index.html"><img class="brand-mark" src="assets/logo-180.png" alt="" width="64" height="64"><span class="brand-text"><b>Thoddoo Island Life</b><small>Guesthouse · Maldives</small></span></a>
+      <a class="brand light" href="index.html"><img class="brand-mark" src="assets/logo-180.png" alt="" width="64" height="64"><span class="brand-text"><b>Thoddoo Island Life</b><small>Maldives</small></span></a>
       <p>A small, locally run guesthouse on the garden island of Thoddoo. Six minutes from the bikini beach.</p>
       <div class="foot-rating"><span class="score-badge">9.0</span><span><strong>Wonderful</strong><small>Booking.com guest rating</small></span></div>
     </div>
@@ -412,9 +412,12 @@ FOOTER = f"""<footer class="footer">
     <div class="foot-col foot-contact">
       <h4>Contact</h4>
       <p><i class="ic ic-pin"></i><span>Sabudheleemage, Dhilbahaaru Magu<br>Thoddoo 09010, Maldives</span></p>
-      <a href="#" data-wa><i class="ic ic-wa"></i>WhatsApp</a>
-      <a href="{BOOKING_URL}" target="_blank" rel="noopener"><i class="ic ic-tag"></i>Booking.com</a>
-      <a href="{TRIPADVISOR_URL}" target="_blank" rel="noopener"><i class="ic ic-star"></i>Tripadvisor</a>
+      <p><i class="ic ic-phone"></i><a href="#" data-wa class="wa-text">WhatsApp &amp; Viber</a></p>
+      <div class="socials">
+        <a href="#" data-wa class="soc soc-wa" aria-label="WhatsApp"><i class="ic ic-wa"></i></a>
+        <a href="#" data-viber class="soc soc-viber" aria-label="Viber"><i class="ic ic-viber"></i></a>
+        <a href="#" data-ig class="soc soc-ig" aria-label="Instagram" target="_blank" rel="noopener"><i class="ic ic-ig"></i></a>
+      </div>
     </div>
   </div>
   <div class="container foot-bottom">
