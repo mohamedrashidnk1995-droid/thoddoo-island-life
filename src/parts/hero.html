@@ -1,30 +1,38 @@
 <section class="hero">
-  <video class="hero-media" autoplay muted loop playsinline preload="auto" poster="assets/hero-slow-poster.jpg" aria-hidden="true">
-    <source src="assets/hero-slow.mp4" type="video/mp4">
-  </video>
-  <div class="hero-shade"></div>
-  <div class="hero-inner container">
-    <img class="hero-logo" src="assets/logo.png" alt="Thoddoo Island Life logo" width="92" height="92">
-    <p class="eyebrow light">Thoddoo · Maldives</p>
+  <div class="container hero-head">
+    <p class="eyebrow">Thoddoo · Maldives</p>
     <h1>Your island home <em>in the Maldives</em></h1>
     <p class="hero-lead">A small, locally run guesthouse on the garden island of Thoddoo. Quiet rooms around a tropical garden, fresh fruit at breakfast, and the bikini beach just a 6-minute walk away.</p>
+  </div>
+  <div class="hero-frame">
+    <video class="hero-media" autoplay muted loop playsinline preload="auto" poster="assets/hero-slow-poster.jpg" aria-hidden="true">
+      <source src="assets/hero-slow.mp4" type="video/mp4">
+    </video>
     <div class="hero-score">
       <span class="score-badge">9.0</span>
-      <span><strong>Wonderful</strong> · 183 Booking.com reviews<br><small>Staff rated 9.5 / 10</small></span>
-    </div>
-    <div class="hero-actions">
-      <a class="btn btn-light" href="contact.html#book">Check availability</a>
-      <a class="btn btn-ghost" href="rooms.html">See the rooms</a>
+      <span><strong>Wonderful</strong><small>183 Booking.com reviews</small></span>
     </div>
   </div>
-  <span class="hero-scroll" aria-hidden="true"></span>
 
   <form class="quickbook" id="quickBook" autocomplete="off">
-    <label>Check-in<input type="date" name="in" required></label>
-    <label>Check-out<input type="date" name="out" required></label>
-    <label>Adults<input type="number" name="adults" min="1" max="10" value="1" inputmode="numeric" required></label>
-    <label>Children<input type="number" name="kids" min="0" max="8" value="0" inputmode="numeric"></label>
-    <button class="btn btn-dark qb-btn" type="submit">Check availability</button>
+    <label class="qb-field qb-date">
+      <i class="ic ic-cal"></i>
+      <span class="qb-text"><small>Check-in</small><b data-ph="Add date">Add date</b></span>
+      <input type="date" name="in" required aria-label="Check-in date">
+    </label>
+    <label class="qb-field qb-date">
+      <i class="ic ic-cal"></i>
+      <span class="qb-text"><small>Check-out</small><b data-ph="Add date">Add date</b></span>
+      <input type="date" name="out" required aria-label="Check-out date">
+    </label>
+    <div class="qb-field qb-guests">
+      <i class="ic ic-user"></i>
+      <div class="qb-steps">
+        <div class="stepper"><span>Adults</span><button type="button" data-step="-1" aria-label="Fewer adults">−</button><input name="adults" type="number" value="1" min="1" max="10" readonly aria-label="Adults"><button type="button" data-step="1" aria-label="More adults">+</button></div>
+        <div class="stepper"><span>Children</span><button type="button" data-step="-1" aria-label="Fewer children">−</button><input name="kids" type="number" value="0" min="0" max="8" readonly aria-label="Children"><button type="button" data-step="1" aria-label="More children">+</button></div>
+      </div>
+    </div>
+    <button class="btn btn-dark qb-btn" type="submit">Check availability<i class="ic ic-arrow"></i></button>
   </form>
 </section>
 

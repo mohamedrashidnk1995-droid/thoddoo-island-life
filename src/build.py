@@ -295,7 +295,7 @@ def head(page, lang="en"):
 <link rel="alternate" hreflang="en" href="{url(page['file'])}">
 <link rel="alternate" hreflang="ru" href="{url(page['file'], 'ru')}">
 <link rel="alternate" hreflang="x-default" href="{url(page['file'])}">{verify}{preload}
-<meta name="theme-color" content="#143a27">
+<meta name="theme-color" content="#0c2a34">
 <meta name="geo.region" content="MV-02">
 <meta name="geo.placename" content="Thoddoo, Alif Alif Atoll, Maldives">
 <meta property="og:type" content="website">
@@ -371,14 +371,14 @@ def page_hero(page, label):
     on = ' class="on"'
     dots = "".join(f'<button type="button"{on if i == 0 else ""} aria-label="Photo {i + 1}"></button>' for i in range(len(h["slides"])))
     return f"""<section class="page-hero">
-  <div class="ph-slides" aria-hidden="true">{slides}</div>
-  <div class="container">
-    <div>
-      <ol class="crumbs" aria-label="Breadcrumb"><li><a href="index.html">Home</a></li><li aria-current="page">{label}</li></ol>
-      <h1>{h['h1']}</h1>
-      <p>{h['lead']}</p>
-    </div>
-    <div class="ph-meta"><div class="ph-dots">{dots}</div></div>
+  <div class="container ph-head">
+    <ol class="crumbs" aria-label="Breadcrumb"><li><a href="index.html">Home</a></li><li aria-current="page">{label}</li></ol>
+    <h1>{h['h1']}</h1>
+    <p>{h['lead']}</p>
+  </div>
+  <div class="ph-frame">
+    <div class="ph-slides" aria-hidden="true">{slides}</div>
+    <div class="ph-dots">{dots}</div>
   </div>
 </section>
 """
@@ -509,7 +509,7 @@ def build():
     (ROOT / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {SITE_URL}sitemap.xml\n")
     (ROOT / "site.webmanifest").write_text(json.dumps({
         "name": NAME, "short_name": "Island Life", "start_url": "index.html", "display": "standalone",
-        "background_color": "#f8f5ec", "theme_color": "#1f4d2b",
+        "background_color": "#f7f4ef", "theme_color": "#0c2a34",
         "icons": [{"src": "assets/logo-180.png", "sizes": "180x180", "type": "image/png"},
                   {"src": "assets/logo.png", "sizes": "393x393", "type": "image/png"}],
     }, indent=2) + "\n")

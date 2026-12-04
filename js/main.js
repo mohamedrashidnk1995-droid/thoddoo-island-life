@@ -210,6 +210,24 @@ $$('form').forEach(f => {
 
 // Home page quick form -> contact page with the values in the link
 const quick = $('#quickBook');
+if (quick) {
+  const fmt = v => new Date(v + 'T00:00').toLocaleDateString(RU ? 'ru-RU' : 'en-GB', { weekday: 'short', day: 'numeric', month: 'short' });
+  $$('.qb-date', quick).forEach(l => {
+    const inp = $('input', l), b = $('b', l);
+    const sync = () => { b.textContent = inp.value ? fmt(inp.value) : b.dataset.ph; l.classList.toggle('set', !!inp.value); };
+    inp.addEventListener('change', () => setTimeout(() => $$('.qb-date', quick).forEach(x => x._sync && x._sync()), 0));
+    l._sync = sync;
+    l.addEventListener('click', e => { if (e.target !== inp) { e.preventDefault(); } try { inp.showPicker(); } catch (_) { inp.focus(); } });
+    sync();
+  });
+  $$('.stepper', quick).forEach(s => {
+    const inp = $('input', s);
+    $$('button', s).forEach(btn => btn.addEventListener('click', () => {
+      const v = Math.min(+inp.max, Math.max(+inp.min, (+inp.value || 0) + +btn.dataset.step));
+      inp.value = v;
+    }));
+  });
+}
 if (quick) quick.addEventListener('submit', e => {
   e.preventDefault();
   const q = quick.elements;

@@ -3,8 +3,8 @@
   "short_name": "Island Life",
   "start_url": "index.html",
   "display": "standalone",
-  "background_color": "#f8f5ec",
-  "theme_color": "#1f4d2b",
+  "background_color": "#f7f4ef",
+  "theme_color": "#0c2a34",
   "icons": [
     {
       "src": "assets/logo-180.png",

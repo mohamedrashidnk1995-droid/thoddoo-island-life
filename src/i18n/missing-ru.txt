@@ -1,10 +1,18 @@
+183 Booking.com reviews
 A
+Add date
 B
 Booking.com
 C
+Check-in date
+Check-out date
 EN
+Fewer adults
+Fewer children
 Island Life
 M
+More adults
+More children
 N
 R
 RU
