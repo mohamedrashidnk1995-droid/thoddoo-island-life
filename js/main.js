@@ -192,7 +192,7 @@ const rv = $('#rvTrack');
 if (rv) {
   const cards = $$('.rv', rv);
   const count = $('#rvCount');
-  const cardStep = () => cards[0].getBoundingClientRect().width + 22;
+  const cardStep = () => cards[0].getBoundingClientRect().width + 20;
   rv.addEventListener('scroll', () => {
     const i = Math.round(rv.scrollLeft / cardStep());
     count.textContent = `${Math.min(i + 1, cards.length)} / ${cards.length}`;
