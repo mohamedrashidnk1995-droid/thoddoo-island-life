@@ -1,0 +1,20 @@
+{
+  "name": "Thoddoo Island Life",
+  "short_name": "Island Life",
+  "start_url": "index.html",
+  "display": "standalone",
+  "background_color": "#f8f5ec",
+  "theme_color": "#1f4d2b",
+  "icons": [
+    {
+      "src": "assets/logo-180.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "assets/logo.png",
+      "sizes": "393x393",
+      "type": "image/png"
+    }
+  ]
+}
