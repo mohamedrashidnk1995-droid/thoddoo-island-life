@@ -53,7 +53,7 @@ PAGES = [
         "description": "Thoddoo Island Life is a locally run guesthouse on Thoddoo island, Maldives: garden and balcony rooms, fresh-fruit breakfasts, harbour pick-up and island trips, a 6-minute walk from the beach.",
         "keywords": "Thoddoo Island Life, Thoddoo guesthouse, guesthouse Thoddoo Maldives, where to stay in Thoddoo, Thoddoo hotel, Alif Alif Atoll guesthouse, budget Maldives local island, Thoddoo bikini beach",
         "image": "assets/il15.jpg",
-        "parts": ["hero", "welcome", "hosts", "three-reasons", "rooms-teaser", "island-banner", "exp-teaser", "reviews", "cta"],
+        "parts": ["hero", "welcome", "hosts", "three-reasons", "rooms-teaser", "island-banner", "exp-teaser", "reviews"],
     },
     {
         "file": "rooms.html",
@@ -99,7 +99,7 @@ PAGES = [
         "keywords": "how to get to Thoddoo, Male to Thoddoo speedboat, Thoddoo seaplane, Thoddoo ferry, Thoddoo transfer, Thoddoo FAQ",
         "image": "assets/island/seaplane.jpg",
         "hero": {"slides": [('assets/island/seaplane.jpg', 'center 55%', 'Seaplane to Thoddoo, about 20 minutes'), ('assets/unsplash/speedboat-wake.jpg', 'center 60%', 'Shared speedboat from Malé airport'), ('assets/il47.jpg', 'center 60%', 'Arrive at Thoddoo Island Life'), ('assets/unsplash/island-aerial.jpg', 'center 50%', 'Thoddoo from the air')], "h1": "Plan <em>your trip</em>", "lead": "20 minutes by seaplane or about an hour by speedboat from Malé airport. Send us your flight time and we'll arrange it."},
-        "parts": ["travel", "faq", "cta"],
+        "parts": ["travel", "faq"],
         "faq_schema": True,
     },
     {
@@ -109,7 +109,7 @@ PAGES = [
         "keywords": "Thoddoo Island Life photos, Thoddoo guesthouse pictures, Thoddoo beach photos",
         "image": "assets/il13.jpg",
         "hero": {"slides": [('assets/il15.jpg', '62% 50%', 'Our entrance'), ('assets/il14.jpg', 'center 55%', 'Garden terrace rooms'), ('assets/il44.jpg', 'center 55%', 'Thoddoo beach'), ('assets/island/aisha-mosque.jpg', 'center 45%', 'Masjidhul Aisha')], "h1": "Gallery", "lead": "Rooms, garden, food and island, as our guests see them."},
-        "parts": ["gallery", "cta"],
+        "parts": ["gallery"],
     },
     {
         "file": "contact.html",
@@ -342,7 +342,7 @@ def header(page, lang="en"):
   <nav class="nav" aria-label="Main">
     <a class="brand" href="index.html" aria-label="{NAME}, home">
       <img class="brand-mark" src="assets/logo-180.png" alt="" width="52" height="52">
-      <span class="brand-text"><b>Thoddoo Island Life</b><small>Maldives</small></span>
+      <span class="brand-text"><b>Thoddoo <i>Island Life</i></b><small>Maldives</small></span>
     </a>
     <ul class="nav-links" id="navLinks">
 {links}
@@ -397,7 +397,7 @@ FOOTER = f"""<footer class="footer">
   </div>
   <div class="container foot-grid">
     <div class="foot-brand">
-      <a class="brand light" href="index.html"><img class="brand-mark" src="assets/logo-180.png" alt="" width="64" height="64"><span class="brand-text"><b>Thoddoo Island Life</b><small>Maldives</small></span></a>
+      <a class="brand light" href="index.html"><img class="brand-mark" src="assets/logo-180.png" alt="" width="64" height="64"><span class="brand-text"><b>Thoddoo <i>Island Life</i></b><small>Maldives</small></span></a>
       <p>A small, locally run guesthouse on the garden island of Thoddoo. Six minutes from the bikini beach.</p>
       <div class="foot-rating"><span class="score-badge">9.0</span><span><strong>Wonderful</strong><small>Booking.com guest rating</small></span></div>
     </div>
@@ -411,14 +411,16 @@ FOOTER = f"""<footer class="footer">
     </nav>
     <div class="foot-col foot-contact">
       <h4>Contact</h4>
-      <p><i class="ic ic-pin"></i><span>Sabudheleemage, Dhilbahaaru Magu<br>Thoddoo 09010, Maldives</span></p>
-      <p><i class="ic ic-phone"></i><a href="#" data-wa class="wa-text">WhatsApp &amp; Viber</a></p>
-      <div class="socials">
-        <a href="#" data-wa class="soc soc-wa" aria-label="WhatsApp"><i class="ic ic-wa"></i></a>
-        <a href="#" data-viber class="soc soc-viber" aria-label="Viber"><i class="ic ic-viber"></i></a>
-        <a href="#" data-ig class="soc soc-ig" aria-label="Instagram" target="_blank" rel="noopener"><i class="ic ic-ig"></i></a>
-      </div>
+      <a href="#" data-mail><span class="soc-mini soc-mail"><i class="ic ic-mail"></i></span>Email</a>
+      <a href="#" data-wa><span class="soc-mini soc-wa"><i class="ic ic-wa"></i></span>WhatsApp</a>
+      <a href="#" data-viber><span class="soc-mini soc-viber"><i class="ic ic-viber"></i></span>Viber</a>
+      <a href="#" data-ig target="_blank" rel="noopener"><span class="soc-mini soc-ig"><i class="ic ic-ig"></i></span>Instagram</a>
     </div>
+    <div class="foot-col foot-address">
+      <h4>Address</h4>
+      <p>Sabudheleemage<br>Dhilbahaaru Magu<br>Thoddoo 09010<br>Alif Alif Atoll, Maldives</p>
+      <a href="contact.html#contact"><i class="ic ic-pin"></i>Get directions</a>
+</div>
   </div>
   <div class="container foot-bottom">
     <p>© <span id="year"></span> {NAME}. All rights reserved.</p>
