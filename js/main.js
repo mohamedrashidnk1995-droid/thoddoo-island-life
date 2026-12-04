@@ -115,7 +115,7 @@ Object.entries(ROOM_SETS).forEach(([key, list]) => {
 const GALLERY = {
   rooms: ['il05', 'il80', 'il63', 'il04', 'il09', 'il64', 'il06', 'il58', 'il60', 'il93', 'il07', 'il77', 'il94', 'il57', 'il08', 'il79', 'il92', 'il76', 'il66', 'il68', 'il72', 'il78', 'il95', 'il59'],
   guesthouse: ['il15', 'il13', 'il02', 'il11', 'il14', 'il96', 'il01', 'il47', 'il10', 'il62', 'il48', 'il61', 'il03'],
-  food: ['il75', 'il70', 'il49', 'il24', 'il33', 'il23', 'il73', 'il36', 'il71', 'il85', 'il89', 'il86', 'il90', 'il29', 'il35', 'il21', 'il22', 'il30'],
+  food: ['beach-dinner/sunset-canopy', 'beach-dinner/night-canopy', 'il75', 'il70', 'il49', 'il24', 'il33', 'il23', 'il73', 'il36', 'il71', 'il85', 'il89', 'il86', 'il90', 'il29', 'il35', 'il21', 'il22', 'il30'],
   island: ['commons/boat-lagoon', 'commons/boat-beach', 'commons/reef-fish', 'commons/palm-path', 'commons/farms', 'commons/sunset-sea', 'commons/beach-jungle', 'commons/boat-turquoise', 'commons/jungle-path', 'commons/rocky-beach', 'commons/mosque-street', 'commons/farm-palms', 'commons/sunset-clouds', 'commons/old-boat', 'commons/island-road', 'commons/coconut-grove', 'commons/boat-shore', 'commons/palms-sky', 'commons/palm-meadow', 'commons/beach-shade'],
 };
 const LABEL = { rooms: 'Rooms', guesthouse: 'Guesthouse', food: 'Food & beach dinners', island: 'Thoddoo island' };
@@ -198,7 +198,10 @@ if (bookForm) {
   if (params.get('adults')) f.adults.value = params.get('adults');
   if (params.get('kids')) f.kids.value = params.get('kids');
   if (params.get('room')) f.room.value = params.get('room');
-  if (params.get('note') === 'beach-dinner') f.note.value = "I'd like to arrange a romantic beach dinner.";
+  if (params.get('note') === 'beach-dinner') {
+    const occ = params.get('occasion');
+    f.note.value = occ ? `I'd like to arrange a beach dinner for a ${occ.toLowerCase()}.` : "I'd like to arrange a beach dinner.";
+  }
 
   const fmt = v => v ? new Date(v).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) : '-';
   bookForm.addEventListener('submit', e => {

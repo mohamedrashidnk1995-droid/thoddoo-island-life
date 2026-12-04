@@ -39,6 +39,7 @@ NAV = [
     ("index.html", "Home"),
     ("rooms.html", "Rooms"),
     ("dining.html", "Dining"),
+    ("beach-dinner.html", "Beach dinner"),
     ("thoddoo.html", "Thoddoo"),
     ("plan.html", "Plan your trip"),
     ("gallery.html", "Gallery"),
@@ -71,6 +72,16 @@ PAGES = [
         "image": "assets/il75.jpg",
         "hero": {"img": "assets/il24.jpg", "pos": "center 55%", "h1": "Island <em>flavours</em>", "lead": "Fresh fruit from Thoddoo's farms, reef fish from the morning catch, and dinner on the sand."},
         "parts": ["dining", "contact-cta"],
+    },
+    {
+        "file": "beach-dinner.html",
+        "title": "Romantic Beach Dinner on Thoddoo | Honeymoon, Birthday, Proposal",
+        "description": "Private candle-lit beach dinners on Thoddoo island, Maldives, styled for honeymoons, birthdays, anniversaries, proposals and family celebrations. Arranged by Thoddoo Island Life.",
+        "keywords": "romantic beach dinner Thoddoo, Maldives beach dinner, honeymoon dinner Maldives, birthday beach dinner Thoddoo, proposal dinner Maldives, anniversary dinner Thoddoo",
+        "image": "assets/beach-dinner/sunset-canopy.jpg",
+        "hero": {"img": "assets/commons/sunset-clouds.jpg", "pos": "center 60%", "h1": "Beach dinner <em>under the stars</em>", "lead": "A private table on the sand for honeymoons, birthdays, anniversaries and proposals."},
+        "parts": ["beach-dinner", "contact-cta"],
+        "faq_schema": True,
     },
     {
         "file": "thoddoo.html",
@@ -409,7 +420,7 @@ def build():
         if page["file"] == "rooms.html":
             schemas.append(rooms_schema())
         if page.get("faq_schema"):
-            schemas.append(faq_schema((PARTS / "faq.html").read_text()))
+            schemas.append(faq_schema(body))
         out = head(page) + "\n".join(ld(s) for s in schemas) + "\n</head>\n<body" + (f' data-ga="{GA4_ID}"' if GA4_ID else "") + ">\n" + header(page)
         out += '\n<main id="main">\n'
         if "hero" in page:
