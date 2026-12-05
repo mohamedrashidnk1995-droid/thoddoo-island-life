@@ -4,7 +4,7 @@
    country code, e.g. '9607771234'. Until it is set, booking
    buttons open the Booking.com page instead.
    ========================================================== */
-const WHATSAPP_NUMBER = '';   // e.g. '9607771234'
+const WHATSAPP_NUMBER = '9609748788';
 const VIBER_NUMBER = '';      // leave empty to use the WhatsApp number
 const INSTAGRAM_URL = '';
 const EMAIL = '';             // e.g. 'hello@thoddooislandlife.com'     // e.g. 'https://www.instagram.com/thoddooislandlife/'
