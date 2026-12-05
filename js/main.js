@@ -6,8 +6,8 @@
    ========================================================== */
 const WHATSAPP_NUMBER = '9609748788';
 const VIBER_NUMBER = '';      // leave empty to use the WhatsApp number
-const INSTAGRAM_URL = '';
-const EMAIL = '';             // e.g. 'hello@thoddooislandlife.com'     // e.g. 'https://www.instagram.com/thoddooislandlife/'
+const INSTAGRAM_URL = 'https://www.instagram.com/thoddooislandlife/';
+const EMAIL = '';             // e.g. 'hello@thoddooislandlife.com'
 const BOOKING_URL = 'https://www.booking.com/hotel/mv/thoddoo-island-life.html';
 const POPUP_DELAY_MS = 6000; // book-direct popup appears this long after the page opens
 
