@@ -179,7 +179,7 @@ const LABEL = RU
 const masonry = $('#masonry');
 if (masonry) {
   const moreBtn = $('#moreBtn');
-  let filter = 'all', shown = 20;
+  let filter = 'all', shown = 24;
   const currentList = () => {
     const cap = k => LABEL[k];
     if (filter !== 'all') return GALLERY[filter].map(src => ({ src, cap: cap(filter) }));
@@ -200,9 +200,9 @@ if (masonry) {
   };
   $$('.filters button').forEach(btn => btn.addEventListener('click', () => {
     $$('.filters button').forEach(b => b.classList.remove('on'));
-    btn.classList.add('on'); filter = btn.dataset.filter; shown = 20; render();
+    btn.classList.add('on'); filter = btn.dataset.filter; shown = 24; render();
   }));
-  moreBtn.addEventListener('click', () => { shown += 20; render(); });
+  moreBtn.addEventListener('click', () => { shown += 12; render(); });
   render();
 }
 
