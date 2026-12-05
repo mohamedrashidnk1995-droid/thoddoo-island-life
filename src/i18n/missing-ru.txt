@@ -4,7 +4,6 @@ B
 Booking.com
 C
 EN
-Instagram
 Island Life
 M
 N
@@ -14,5 +13,3 @@ Sabudheleemage, Dhilbahaaru Magu
 Thoddoo
 Thoddoo Island Life
 V
-Viber
-WhatsApp
