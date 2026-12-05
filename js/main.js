@@ -7,6 +7,7 @@
 const WHATSAPP_NUMBER = '9609748788';
 const VIBER_NUMBER = '';      // leave empty to use the WhatsApp number
 const INSTAGRAM_URL = 'https://www.instagram.com/thoddooislandlife/';
+const FACEBOOK_URL = 'https://www.facebook.com/Experience.the.local.life/';
 const EMAIL = '';             // e.g. 'hello@thoddooislandlife.com'
 const BOOKING_URL = 'https://www.booking.com/hotel/mv/thoddoo-island-life.html';
 const POPUP_DELAY_MS = 6000; // book-direct popup appears this long after the page opens
@@ -51,6 +52,7 @@ const viber = VIBER_NUMBER || WHATSAPP_NUMBER;
 $$('[data-viber]').forEach(a => { if (viber) a.href = `viber://chat?number=%2B${viber}`; else a.hidden = true; });
 $$('[data-mail]').forEach(a => { if (EMAIL) a.href = `mailto:${EMAIL}`; else a.hidden = true; });
 $$('[data-ig]').forEach(a => { if (INSTAGRAM_URL) a.href = INSTAGRAM_URL; else a.hidden = true; });
+$$('[data-fb]').forEach(a => { if (FACEBOOK_URL) a.href = FACEBOOK_URL; else a.hidden = true; });
 
 /* ---------- Header & menu ---------- */
 const header = $('.site-header');
