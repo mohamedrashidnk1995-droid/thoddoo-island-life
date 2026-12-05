@@ -194,6 +194,26 @@ def translate(markup, lang):
     return "".join(parts)
 
 
+def typography(markup, lang):
+    """Typographic quotes and apostrophes in visible text (never inside scripts)."""
+    def pull(m):  # pull-quotes get their marks from CSS, so drop the typed ones
+        inner = re.sub(r'^\s*["\u201c\u00ab]\s*|\s*["\u201d\u00bb]\s*$', "", m.group(2))
+        return m.group(1) + inner + m.group(3)
+
+    def node(m):
+        t = m.group(1)
+        if lang == "en":
+            t = re.sub(r"(?<=\w)'(?=\w)", "\u2019", t)
+            t = re.sub(r'"([^"]+)"', "\u201c\\1\u201d", t)
+        return ">" + t + "<"
+
+    parts = re.split(r"(<script.*?</script>)", markup, flags=re.S)
+    for i in range(0, len(parts), 2):
+        parts[i] = re.sub(r'(<blockquote class="pull">\s*<p>)(.*?)(</p>)', pull, parts[i], flags=re.S)
+        parts[i] = re.sub(r">([^<]+)<", node, parts[i])
+    return "".join(parts)
+
+
 def localise_paths(markup, lang):
     if lang == "en":
         return markup
@@ -483,6 +503,7 @@ def build():
             body = "\n\n".join((PARTS / f"{p}.html").read_text().strip() for p in page["parts"])
             chrome = header(page) + '\n<main id="main">\n' + (page_hero(page, label) + "\n" if "hero" in page else "")
             html_body = translate(header(page, lang), lang) + translate('\n<main id="main">\n' + (page_hero(page, label) + "\n" if "hero" in page else "") + body + "\n</main>\n\n" + FOOTER, lang)
+            html_body = typography(html_body, lang)
             if lang == "ru":
                 label = translate(f">{label}<", lang)[1:-1]
             schemas = [hotel_schema()]
