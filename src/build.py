@@ -108,7 +108,7 @@ PAGES = [
         "description": "Photos of Thoddoo Island Life: rooms, garden, food, beach dinners and the beaches, reefs and farms of Thoddoo island.",
         "keywords": "Thoddoo Island Life photos, Thoddoo guesthouse pictures, Thoddoo beach photos",
         "image": "assets/il13.jpg",
-        "hero": {"slides": [('assets/il15.jpg', '62% 50%', 'Our entrance'), ('assets/il14.jpg', 'center 55%', 'Garden terrace rooms'), ('assets/il44.jpg', 'center 55%', 'Thoddoo beach'), ('assets/island/aisha-mosque.jpg', 'center 45%', 'Masjidhul Aisha')], "h1": "Gallery", "lead": "Rooms, garden, food and island, as our guests see them."},
+        "hero": {"slides": [('assets/il96.jpg', '70% 40%', 'Our guesthouse, garden and balconies'), ('assets/il15.jpg', '62% 50%', 'Our entrance'), ('assets/il14.jpg', 'center 55%', 'Garden terrace rooms'), ('assets/il44.jpg', 'center 55%', 'Thoddoo beach'), ('assets/island/aisha-mosque.jpg', 'center 45%', 'Masjidhul Aisha')], "h1": "Gallery", "lead": "Rooms, garden, food and island, as our guests see them."},
         "parts": ["gallery"],
     },
     {
@@ -279,8 +279,11 @@ def head(page, lang="en"):
     img = SITE_URL + page["image"]
     meta = RU_META.get(page["file"], page) if lang == "ru" else page
     verify = f'\n<meta name="google-site-verification" content="{e(GOOGLE_SITE_VERIFICATION)}">' if GOOGLE_SITE_VERIFICATION else ""
-    pre = page["hero"]["slides"][0][0] if "hero" in page else ("assets/hero-slow-poster.jpg" if page["file"] == "index.html" else "")
+    pre = page["hero"]["slides"][0][0] if "hero" in page else ""
     preload = f'\n<link rel="preload" as="image" href="{pre}" fetchpriority="high">' if pre else ""
+    if page["file"] == "index.html":
+        preload = ('\n<link rel="preload" as="image" href="assets/hero-field-tall-poster.jpg" media="(max-width: 640px)" fetchpriority="high">'
+                   '\n<link rel="preload" as="image" href="assets/hero-field-wide-poster.jpg" media="(min-width: 641px)" fetchpriority="high">')
     return f"""<!DOCTYPE html>
 <html lang="{lang}">
 <head>
@@ -376,7 +379,7 @@ def page_hero(page, label):
     <h1>{h['h1']}</h1>
     <p>{h['lead']}</p>
   </div>
-  <div class="ph-frame">
+  <div class="ph-frame{' ph-tall' if page['file'] == 'gallery.html' else ''}">
     <div class="ph-slides" aria-hidden="true">{slides}</div>
     <div class="ph-dots">{dots}</div>
   </div>
